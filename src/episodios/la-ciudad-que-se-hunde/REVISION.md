@@ -7,7 +7,7 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | Puerta | Entregable | Estado | Fecha | Respuesta |
 |---|---|---|---|---|
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
-| **G1 · Guion** | Guion completo de 15:30 y fuentes | **Abierta** | 2026-11-29 | Pendiente de lectura |
+| **G1 · Guion** | [Guion v2](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Abierta** | 2026-11-29 | La persona pidió empezar con la primera idea. Aprobación del texto pendiente. |
 | **G2 · Formato** | Prueba revisada de 30–60 s y animática del primer acto | Pendiente de G1 | 2026-11-29 | La persona pidió mejorar la animación y el ASMR de efectos del borrador. |
 | **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G1 | — | — |
 | **G4 · Voz** | Plan de caracteres, muestra, capítulos | Muestra generada | 2026-11-29 | 231 caracteres; pendiente de escucha |
@@ -15,11 +15,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 
 ## G1 · Preguntas para el guion
 
-1. ¿La tesis es la correcta: «no es el peso, es el agua que falta»?
-2. ¿El tono es el de la serie?
-3. ¿Qué capítulo sobra, falta o se siente flojo?
-4. ¿La duración de 15:30 es la adecuada o se prefiere 12–13?
-5. ¿Se aprueba la voz de Alberto Rodríguez para la serie?
+1. ¿Apruebas el guion v2 para pasar a G2?
+2. Si quieres un ajuste, ¿en qué tramo?
 
 ## G2 · Preguntas para la prueba visual
 
@@ -64,6 +61,7 @@ python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde
 
 - La persona pidió refinar el formato por la calidad de la animación y de los efectos ASMR. Se entregó una [prueba técnica de 12 s](../../../out/materiales/muestra-materiales.mp4), sin escenas ni voz del piloto. La persona confirmó que se siente el peso de la piedra y que el ASMR general es el que buscaba. El arrastre quedó demasiado a la izquierda durante el desplazamiento.
 - En la [v2 de la prueba técnica](../../../out/materiales/muestra-materiales-v2.mp4), el arrastre acompaña a la piedra hacia el centro. La prueba formal de G2 sigue pendiente de G1.
+- La persona aprobó la v2 de la prueba técnica y pidió empezar con el primer tema. Se presenta el guion v2 de La ciudad que se hunde para aprobación.
 
 - Se cerró G0 con dos dossiers: histórico y científico.
 - Se escribió el guion completo y el desglose de 34 escenas.

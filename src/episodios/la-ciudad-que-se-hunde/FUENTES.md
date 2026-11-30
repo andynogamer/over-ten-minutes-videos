@@ -1,8 +1,18 @@
 # Fuentes · La ciudad que se hunde
 
-Última revisión: 29 de noviembre de 2026. Las cifras de este expediente se contrastaron con las fuentes primarias y académicas listadas abajo. Cuando una cifra es estimación, proyección o está en disputa, se indica.
+Última revisión: 29 de noviembre de 2026. Las claves de cada capítulo remiten a esta ficha. La primera sección recoge las comprobaciones que cambiaron el guion v2.
 
-## Tabla de fuentes
+## Fuentes del guion v2
+
+- **S32** · Ovando-Shelley, E., Ossa, A. y Santoyo, E. (2013), estudio geotécnico del centro histórico. Documenta los efectos del peso local de las estructuras y el mecanismo regional por descenso de presión. Incluye nivelaciones, estratigrafía, inundación de 1629 y asentamientos diferenciales. [Boletín de la Sociedad Geológica Mexicana](https://boletinsgm.igeolcu.unam.mx/bsgm/index.php/component/content/article/149-sitio/articulos/cuarta-epoca/6501/781-6501-12-ovando)
+- **S33** · López Camacho, M. de L., sección «El acueducto», pp. 43–44. Investigación histórica con referencias a Cortés y Bernal Díaz. Sostiene el abasto desde Chapultepec y su interrupción durante el sitio. [Mediateca INAH](https://mediateca.inah.gob.mx/repositorio/islandora/object/libro%3A1032/datastream/OBJ/view)
+- **S34** · Investigación del Instituto de Investigaciones Históricas sobre el Desagüe de Huehuetoca, con transcripción de llamados al trabajo y rastro del proyecto. [UNAM](https://historicas.unam.mx/comunicacion-publica/proyectos-especiales/los_gigantes_quiametzin)
+- **S35** · CONAGUA, actualización de la disponibilidad del acuífero 0901, §§8.1–8.4. Recarga media 512,8 hm³/año y volumen de extracción registrado 993,23 hm³/año, según el REPDA con corte al 30 de diciembre de 2022. El saldo oficial es −480,43 hm³/año. Es un balance administrativo de un acuífero definido y el volumen registrado no equivale a medición física de cada pozo. [Ficha técnica](https://sigagis.conagua.gob.mx/gas1/Edos_Acuiferos_18/cmdx/DR_0901.pdf) · [Tabla de CONAGUA para CDMX](https://sigagis.conagua.gob.mx/gas1/sections/Edos/cdmx/cdmx.html)
+- **S36** · Coplin y Galloway, «Houston-Galveston, Texas», USGS. Documenta la reducción localizada del hundimiento en el área del canal de navegación y sectores de Baytown y Pasadena tras la disminución del bombeo. [USGS](https://pubs.usgs.gov/fs/FS_110-02/Fact%20Sheet%20110-02.htm)
+
+Los números que se dicen en voz son la tasa de 35–40 cm/año al oriente del centro histórico, recopilada por S2 en las series de las dos primeras décadas del siglo, y el balance administrativo de S35. Para el mapa histórico se puede tomar la figura 1 de S32 como referencia de contorno y S6 para los nombres. El dibujo de la maqueta explica el mecanismo de S2 y S32. Para Metro, [texto completo de S3](https://pmc.ncbi.nlm.nih.gov/articles/PMC10933379/).
+
+## Referencias del dossier inicial
 
 | Clave | Fuente | Qué sostiene | Certeza |
 |---|---|---|---|
@@ -37,27 +47,6 @@
 | **S29** | SEDEMA. *Evaluación interna del programa Cosecha de Lluvia 2022.* https://www.sedema.cdmx.gob.mx/storage/app/media/CosechaDeLluvia/Evaluacion_interna_del_programa_social_Cosecha_de_Lluvia_2022.pdf | 67.244 sistemas; 198 M litros/año; 10.107 litros/vivienda | Oficial / estimación |
 | **S30** | Wang, G. et al. (2025). *A Century (1906–2024) of Groundwater and Land Subsidence Studies in Greater Houston Region: A Review.* Groundwater 63(4). https://doi.org/10.1111/gwat.70003 | Regulación del bombeo; reducción de la extensión | Revisión académica |
 | **S31** | The Conversation (2026). *Cities are sinking – but citywide averages hide the real problem.* https://theconversation.com/cities-are-sinking-but-citywide-averages-hide-the-real-problem-294213 | Jakarta; comparación internacional | Divulgación |
-
-## Cómo se verificó
-
-- **Tasas de hundimiento:** se compararon tres familias de datos: InSAR 2014–2020 (S1), series históricas 1906–2021 (S2) y la actualización UNAM 2026 (S5). No se mezclan en una sola cifra; en pantalla se usa «hasta casi 40 cm/año» para el periodo 2014–2020 y se aclara que el centro baja menos.
-- **Catedral:** 8,8 cm/año (S1). La subexcavación de 1993–1998 corrigió el diferencial, no la subsidencia regional (S21, S22).
-- **Línea 12:** la cifra oficial es 26 muertos (S23). El dictamen de DNV (S24) atribuye el colapso a construcción y diseño; el hundimiento no es la causa dictaminada. El guion lo dice de forma explícita.
-- **Agua:** la composición 67/30/3 es de SACMEX (S26). El 30% del Cutzamala corresponde a la CDMX; el «40%» que circula suele referirse al valle metropolitano o a años de mayor caudal. No se usa.
-- **Déficit:** se usa la actualización 2020 (S28). El DOF 2016 da cifras distintas por metodología; se deja constancia en esta ficha.
-- **Cosecha de lluvia:** 198 M litros = 0,198 hm³; 0,198/507,23 = 0,039%. En voz se dice «menos del 0,04%».
-- **Proyección de 150 años:** S2 la presenta como proyección bajo supuestos actuales; en voz se dice «se proyecta», no «va a ocurrir».
-
-## Lo que no se usa
-
-- «La ciudad se hunde por el peso de los edificios»: falso como causa principal.
-- «El Cutzamala causa el hundimiento»: falso; el Cutzamala reduce la presión sobre el acuífero, pero su crisis obliga a perforar más pozos.
-- «Todos los barrios se hunden igual»: falso.
-- «Basta con captar lluvia»: falso por escala.
-- «Ya no se puede hacer nada»: falso, pero con condiciones.
-- «La Línea 12 colapsó por el hundimiento»: no es la causa dictaminada.
-- Cifras de escalones del Ángel o de hundimiento de Bellas Artes sin serie publicada: no se usan.
-- Citas textuales de personajes históricos que no se puedan verificar: no se usan.
 
 ## Nota sobre recreaciones
 
