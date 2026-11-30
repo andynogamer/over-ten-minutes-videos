@@ -25,7 +25,7 @@ GOLPES_CESTO = {"embarcadero", "cesto", "cosecha", "cargacanoa"}
 
 
 class Plano:
-    def __init__(self, escena, fps, eventos):
+    def __init__(self, escena, fps, eventos, salida=SALIDA):
         self.id = escena["id"]
         self.desde = escena["desde"]
         self.hasta = escena["hasta"]
@@ -33,6 +33,7 @@ class Plano:
         self.largo = self.hasta - self.desde
         self.apoyos = escena["contactos"]
         self.eventos = eventos
+        self.directorio = salida
 
     def f(self, avance):
         return round(self.largo * avance)
@@ -49,7 +50,7 @@ class Plano:
         fin = self.hasta if duracion is None else min(self.hasta, self.desde + cuadro + self.s(duracion))
         self.eventos.append({
             "plano": self.id, "motivo": motivo,
-            "archivo": os.path.relpath(archivo, SALIDA).replace(os.sep, "/"),
+            "archivo": os.path.relpath(archivo, self.directorio).replace(os.sep, "/"),
             "cuadro": self.desde + cuadro, "fin": fin,
             "paneo": paneo, "paneo_final": paneo if llegada is None else llegada,
             "pico_dbfs": nivel, "offset_s": offset, "entrada_s": entrada,

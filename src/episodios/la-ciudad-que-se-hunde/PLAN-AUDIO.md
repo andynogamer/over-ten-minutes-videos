@@ -45,3 +45,14 @@ ffmpeg -v error -y -i out/g4-acto1/primer-acto.mp4 -i out/g4-acto1/mezcla-sonido
 \`\`\`
 
 [Diseño de efectos y grabaciones](g2/FOLEY.md) · [Primer acto, mezcla v2](../../../out/g4-acto1/primer-acto-sonido-v2.mp4)
+
+## Subtítulos de revisión del acto 1
+
+\`\`\`powershell
+python herramientas/subtitulos_revision.py
+ffmpeg -v error -y -i out/g4-acto1/primer-acto-sonido-v2.mp4 -vf "ass=out/g4-acto1/primer-acto-subtitulado.ass" -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a copy -movflags +faststart out/g4-acto1/primer-acto-subtitulado.mp4
+\`\`\`
+
+## Presupuesto del acto 2
+
+«La salida del valle» suma 1.606 caracteres en cinco tomas. El costo estimado es de 1.606 créditos con el ajuste aprobado de Alberto. La autorización de este lote sigue pendiente. [Animática y pasos de montaje](acto2/README.md)

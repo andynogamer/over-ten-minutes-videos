@@ -155,7 +155,7 @@ function cestoArte(g,x,y,escala,giro=0) {
   g.restore();
 }
 
-function bote(g,x,y,s,f,contactos,carga) {
+export function bote(g,x,y,s,f,contactos,carga) {
   const b= Math.sin(f*.095)*2.25;
   const cue=contactos.find(k=>f>=k-15&&f<k+28);
   const r=cue===undefined?.2+.1*Math.sin(f*.052):paso(cue-15,cue,f)*(1-paso(cue+5,cue+28,f));

@@ -82,9 +82,9 @@ def narracion():
     return [parrafo for _, parrafos in leer_bloques()[:2] for parrafo in parrafos]
 
 
-def tomas_eleven(textos):
+def tomas_eleven(textos, capitulo=1):
     guion = cargar_json(GUION_VOZ)
-    escenas = [e for e in guion["escenas"] if e["capitulo"] == 1][:len(textos)]
+    escenas = [e for e in guion["escenas"] if e["capitulo"] == capitulo][:len(textos)]
     if [e["voz"] for e in escenas] != textos:
         raise ValueError("El lote de voz no corresponde al guion aprobado.")
     marcas = cargar_json(TOMAS / "palabras.json")["escenas"]

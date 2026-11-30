@@ -9,8 +9,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
 | **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
-| **G3 · Capítulo** | [Primer acto con Alberto · sonido v2 · 3:18](../../../out/g4-acto1/primer-acto-sonido-v2.mp4) | **Abierta** | 2026-11-29 | La persona pidió más efectos de acciones visibles. Mezcla v2 pendiente de revisión. |
-| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y voz de Alberto del primer acto | Muestra aprobada · acto 1 generado | 2026-11-29 | «Sí, apruebo la muestra y autorizo los 2.452 créditos adicionales». Próximo lote sujeto a confirmación. |
+| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4) y [animática del acto 2 · 1:49](../../../out/acto2/segundo-acto.mp4) | Acto 1 cerrado · acto 2 en revisión | 2026-11-29 | «Quedó muy bien»; pidió subtítulos estilo Shorts y continuar tras integrarlos. |
+| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y voz de Alberto del primer acto | Muestra aprobada · acto 1 generado | 2026-11-29 | «Sí, apruebo la muestra y autorizo los 2.452 créditos adicionales». Acto 2 presupuestado en 1.606 caracteres. Pendiente de autorización. |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -33,7 +33,13 @@ La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta 
 - **2026-11-29** · La persona aprobó la muestra y autorizó el lote adicional. ElevenLabs sintetizó 2.452 caracteres en seis tomas. La apertura de 298 caracteres se reutilizó de caché.
 - **Entrega del acto 1** · [MP4 de 3:17,63](../../../out/g4-acto1/primer-acto.mp4) y [SRT](../../../out/g4-acto1/primer-acto.srt). La voz conserva el ajuste aprobado. Se sincronizaron los 43 planos y 22 efectos con las marcas del audio definitivo. Mezcla a −16,0 LUFS integrados y −2,6 dBTP.
 - **Revisión de sonido · 2026-11-29** · La persona pidió que se oyeran más acciones de pantalla, en particular las palomas, los pasos, la regla, la caseta, el pozo y la arcilla. Se preparó el [primer acto con sonido v2](../../../out/g4-acto1/primer-acto-sonido-v2.mp4) con 162 marcas de efectos. Conserva la voz y los 5.929 cuadros de la v1. No hubo síntesis adicional. [Créditos de foley y criterios de mezcla](g2/FOLEY.md).
-- **Pregunta para G3** · ¿Apruebas el acto 1 o hay algún pasaje donde quieras ajustar la lectura, la sincronía o el nivel de los efectos? El acto 2 espera esa respuesta.
+- **Subtítulos · 2026-11-29** · La persona aprobó la mezcla v2 y pidió subtítulos como los Shorts, adaptados a 16:9. El [acto 1 subtitulado](../../../out/g4-acto1/primer-acto-subtitulado.mp4) integra texto Segoe UI negrita en marfil, contorno oscuro y frases sincronizadas. Se entregan también [subtítulos SRT](../../../out/g4-acto1/primer-acto-subtitulado.srt).
+
+## G3 y G4 · Acto 2
+
+- **2026-11-29** · Se entregó la [animática de «La salida del valle»](../../../out/acto2/segundo-acto.mp4), con voz Edge provisional, subtítulos integrados y foley. [Regeneración y créditos](acto2/README.md).
+- **Plan de Alberto** · Cinco tomas, 1.606 caracteres. Se mantienen el modelo Multilingual v2, la estabilidad 0,43 y el estilo 0,12 de la muestra aprobada. Pendiente de autorización antes de sintetizar.
+- **Pregunta de revisión** · ¿Se aprueban el ritmo, el formato y el lote de voz del acto 2?
 
 ## Bitácora
 
