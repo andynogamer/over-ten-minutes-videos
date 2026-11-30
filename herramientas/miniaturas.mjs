@@ -20,6 +20,26 @@ globalThis.Path2D = SkiaPath;
 configurar((w, h) => createCanvas(w, h));
 registrarFuentes(RAIZ);
 
+const arte = path.join(salida, 'arte.mjs');
+if (fs.existsSync(arte)) {
+  const {opciones} = await import(pathToFileURL(arte).href);
+  const versiones = path.join(RAIZ, 'out', 'master');
+  fs.mkdirSync(versiones, {recursive: true});
+  for (const [i, dibujar] of opciones.entries()) {
+    const portada = createCanvas(3840, 2160);
+    const ctx = portada.getContext('2d');
+    ctx.scale(4, 4);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    dibujar(ctx);
+    const nombre = `miniatura-${['a', 'b'][i]}`;
+    fs.writeFileSync(path.join(salida, `${nombre}.png`), portada.toBuffer('image/png'));
+    fs.writeFileSync(path.join(versiones, `${nombre}.jpg`), portada.toBuffer('image/jpeg', 91));
+    console.log(path.join(versiones, `${nombre}.jpg`));
+  }
+  process.exit(0);
+}
+
 const {pintar} = await import(pathToFileURL(path.join(dirEp, 'pelicula.mjs')).href);
 const lienzo = createCanvas(1920, 1080);
 const g = lienzo.getContext('2d');

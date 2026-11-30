@@ -9,9 +9,9 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
 | **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
-| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4), [acto 2 · 1:57](../../../out/g4-acto2/segundo-acto.mp4), [acto 3 · 2:35](../../../out/g4-acto3/tercer-acto.mp4), [acto 4 · 2:13](../../../out/g4-acto4/cuarto-acto.mp4) y [acto 5 · 2:04](../../../out/g4-acto5/quinto-acto.mp4) | Actos 1–4 cerrados · acto 5 en revisión | 2026-11-30 | «Ya vi el cuarto acto, quedó bien. Adelante con el quinto y último». |
+| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4), [acto 2 · 1:57](../../../out/g4-acto2/segundo-acto.mp4), [acto 3 · 2:35](../../../out/g4-acto3/tercer-acto.mp4), [acto 4 · 2:13](../../../out/g4-acto4/cuarto-acto.mp4) y [acto 5 · versión de revisión](../../../out/g4-acto5/quinto-acto.mp4) | Actos 1–4 aprobados · ajuste del acto 5 integrado en el máster | 2026-11-30 | Solicitó acortar el cierre del acto 5 a ~1:50, añadir una transición a negro y juntar los actos. |
 | **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [mezcla del acto 5](../../../out/g4-acto5/mezcla.m4a) | Alberto generado para los cinco actos | 2026-11-30 | «Te autorizo los créditos para la voz de Alberto». |
-| **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
+| **G5 · Máster** | [MP4 · 11:53](../../../out/master/la-ciudad-que-se-hunde.mp4), [SRT](../../../out/master/subtitulos.srt), [mezcla](../../../out/master/mezcla.m4a) y [ficha de publicación](PUBLICACION.md) | En revisión | 2026-11-30 | Solicitó el montaje completo y el material para YouTube. |
 
 ## G1 · Preguntas para el guion
 
@@ -65,6 +65,13 @@ La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta 
 - **Voz y mezcla** · Alberto en cuatro tomas nuevas, 1.487 caracteres autorizados. Los 70 efectos acompañan el agua, la válvula, las herramientas de reparación, la suela que cruza la junta y el ambiente del lago. Mezcla a −16,0 LUFS y −2,4 dBTP, con suma en mono verificada. [Mezcla estéreo](../../../out/g4-acto5/mezcla.m4a)
 - **Material de revisión** · [Video](../../../out/g4-acto5/quinto-acto.mp4), [subtítulos SRT](../../../out/g4-acto5/quinto-acto.srt) y [regeneración y fuentes](acto5/README.md).
 - **Preguntas de revisión** · ¿Se entiende la relación entre reparar fugas y reducir el bombeo? ¿Funciona el regreso a la plaza y el paso del sonido de la suela al del lago?
+
+## G5 · Máster v1
+
+- **2026-11-30** · El acto 5 termina en 1:50, con fundido de imagen y audio desde 1:48,60. Quedan el regreso a la grieta, la revelación del lago y una tarjeta final breve. El documental unido dura 11:52,97.
+- **Revisión** · H.264 en 1920 × 1080 a 30 fps, con AAC estéreo a 48 kHz. Mezcla medida a −16,0 LUFS y −1,5 dBTP. Subtítulos integrados con el estilo del montaje aprobado y copia SRT con los tiempos del episodio.
+- **Publicación** · Dos miniaturas dibujadas con código, título de 58 caracteres y descripción con seis capítulos. [Ficha y comando de regeneración](PUBLICACION.md)
+- **Pregunta de revisión** · ¿Queda aprobado el máster con el cierre más corto y la miniatura recomendada?
 
 ## Bitácora
 
