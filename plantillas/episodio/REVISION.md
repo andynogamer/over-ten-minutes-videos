@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | G0 · Tema | Dossier, tesis, público | Abierta | | |
 | G1 · Guion | Guion completo | Abierta | | |
-| G2 · Formato | Prueba visual 30–60 s | Abierta | | |
+| G2 · Formato | Prueba de 30–60 s y animática del primer acto | Tras G1 | | |
 | G3 · Capítulo | Preview de cada capítulo | Abierta | | |
 | G4 · Voz | Plan, muestra, capítulos | Abierta | | |
 | G5 · Máster | MP4, mezcla, SRT, miniaturas | Abierta | | |

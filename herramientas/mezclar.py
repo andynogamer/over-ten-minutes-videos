@@ -10,21 +10,26 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
-import wave
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import uniform_filter1d
 
 from asmr import pista_asmr
+from foley import pista_foley
 from comun import (
     RAIZ, cargar_json, escribir_wav_estereo, leer_wav, ruta_episodio,
 )
 
 
-def suave(x, radio):
-    if radio <= 1:
-        return x
-    return np.convolve(x, np.ones(radio, dtype=np.float32) / radio, mode="same")
+def codificar(pcm, salida, filtro=None):
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    filtros = ["-af", filtro] if filtro else []
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", str(pcm), *filtros,
+         "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(salida)],
+        check=True,
+    )
 
 
 def main():
@@ -33,7 +38,9 @@ def main():
     parser.add_argument("--timeline", default="", help="timeline alternativo (pruebas)")
     parser.add_argument("--narracion", default="", help="WAV de narración alternativo")
     parser.add_argument("--salida", default="", help="ruta de salida .m4a")
-    parser.add_argument("--sin-asmr", action="store_true", help="sólo normaliza la voz")
+    modo = parser.add_mutually_exclusive_group()
+    modo.add_argument("--sin-asmr", action="store_true", help="sólo normaliza la voz")
+    modo.add_argument("--solo-foley", action="store_true", help="exporta la pista de contactos sin narración")
     parser.add_argument("--objetivo", default="-16")
     args = parser.parse_args()
 
@@ -42,19 +49,34 @@ def main():
     voz_path = Path(args.narracion) if args.narracion else public / "narracion.wav"
     tiempos_path = Path(args.timeline) if args.timeline else dir_ep / "tiempos.json"
     salida = Path(args.salida) if args.salida else public / "mezcla.m4a"
-    if not voz_path.exists():
-        raise SystemExit(f"Falta {voz_path}. Genera la narración primero.")
     if not tiempos_path.exists():
         raise SystemExit(f"Falta {tiempos_path}. Genera la línea de tiempo primero.")
+    tiempos = cargar_json(tiempos_path)
+    premezcla = salida.with_name(salida.stem + ".premezcla.wav") if args.salida else public / "premezcla.wav"
+    if args.solo_foley:
+        if "foley" not in tiempos or not args.salida:
+            parser.error("--solo-foley requiere un timeline con foley y una --salida explícita.")
+        duracion = tiempos["frames"] / tiempos["fps"]
+        pista = pista_foley(tiempos, tiempos_path.parent, duracion, 48000)
+        if np.max(np.abs(pista)) > 10 ** (-1.5 / 20):
+            raise SystemExit("La suma de contactos supera el margen de pico de −1,5 dBFS.")
+        escribir_wav_estereo(premezcla, pista, 48000)
+        codificar(premezcla, salida)
+        print(f"Foley: {salida} · {duracion:.2f}s")
+        return
+
+    if not voz_path.exists():
+        raise SystemExit(f"Falta {voz_path}. Genera la narración primero.")
 
     voz, sr = leer_wav(voz_path)
-    tiempos = cargar_json(tiempos_path)
     total = len(voz) / sr
     print(f"Narración: {total:.2f}s · {sr} Hz")
 
     n = len(voz)
     if args.sin_asmr:
         asmr = np.zeros((n, 2), dtype=np.float32)
+    elif "foley" in tiempos:
+        asmr = pista_foley(tiempos, tiempos_path.parent, total, sr)
     else:
         print("Diseñando ASMR: foley, texturas y paneo binaural…")
         asmr = pista_asmr(tiempos, total, sr)
@@ -70,8 +92,9 @@ def main():
 
     # Envolvente de voz para que la cama baje sin desaparecer.
     bloque = max(1, round(0.05 * sr))
-    rms = np.sqrt(np.convolve(voz ** 2, np.ones(bloque) / bloque, mode="same") + 1e-9)
-    activo = suave((rms > 0.010).astype(np.float32), max(1, round(0.30 * sr)))
+    rms = np.sqrt(uniform_filter1d(voz ** 2, bloque, mode="constant") + 1e-9)
+    activo = uniform_filter1d((rms > 0.010).astype(np.float32),
+                              max(1, round(0.30 * sr)), mode="constant")
     activo = np.clip(activo, 0, 1)
     ganancia_asmr = 1.02 - 0.40 * activo
 
@@ -83,7 +106,6 @@ def main():
     print(f"Premezcla: {total:.2f}s · pico {pico:.3f} · "
           f"ASMR {ganancia_asmr.min():.2f}–{ganancia_asmr.max():.2f}")
 
-    premezcla = public / "premezcla.wav"
     escribir_wav_estereo(premezcla, mezcla, sr)
 
     # Loudness normalization de dos pasos, estéreo.
@@ -101,13 +123,7 @@ def main():
             ("offset", "target_offset"),
         ]
     )
-    salida.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        ["ffmpeg", "-v", "error", "-y", "-i", str(premezcla),
-         "-af", objetivo + parametros + ":linear=true", "-ar", "48000",
-         "-c:a", "aac", "-b:a", "192k", str(salida)],
-        check=True,
-    )
+    codificar(premezcla, salida, objetivo + parametros + ":linear=true")
     print(f"Mezcla: {salida}")
 
 

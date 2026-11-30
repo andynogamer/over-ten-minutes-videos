@@ -23,6 +23,8 @@ Cada puerta se registra en `REVISION.md` con fecha, versión, enlace al archivo,
 
 Para cada episodio, incluso si se pide el video terminado, entrega primero el guion escrito completo: narración, acciones visibles, capítulos, tiempos estimados y fuentes. Preséntalo en el chat y espera la aprobación explícita. Si hay ajustes, presenta la versión corregida. Sin guion aprobado no se genera voz ni se anima.
 
+Las pruebas de herramientas o de materiales que no usan escenas, texto ni voz del episodio pueden hacerse aparte. Registra el resultado como prueba técnica. G2 requiere la prueba de 30–60 s del episodio y la animática del primer acto tras G1.
+
 ## 2. La regla del audio: confirmar antes de gastar
 
 La voz se genera con ElevenLabs (o con Edge TTS como voz provisional). ElevenLabs **consume créditos por carácter**. Por eso:
@@ -70,6 +72,7 @@ La clave se guarda en `elevenlabs.local.ini` (ignorado por Git) o en `.env` como
 - **Decorado de papel**: capas, sombras, texturas, bordes recortados. Los objetos y la arquitectura se construyen con código. Se puede usar Blender para volumen, pero el personaje sigue siendo dibujo plano.
 - **Imagen hecha con código.** Prohibida la difusión (ImageGen, Stable Diffusion, Midjourney, video generativo) para fondos, personajes, texturas, bocetos o fotogramas. Antes del render se comprueba el origen de cada recurso.
 - **Cámara:** un movimiento por escena; lento, con causa. Se corta con una acción o una forma compartida. No hay cámara temblorosa ni zooms gratuitos.
+- **Actuación y montaje:** marca anticipación, contacto y consecuencia en cuadros. Conserva el punto de agarre y la dirección de pantalla al cortar. Revisa el tramo sin sonido y comprueba el cuadro anterior, el del contacto y el posterior. Consulta [DIRECCION.md](DIRECCION.md).
 - **Mapas y cortes:** geografía fija, una sola variable cambia; norte, escala y fuente. En un corte, las capas se leen de arriba abajo y el agua se distingue por color y textura.
 - **Texto en pantalla:** una idea por rótulo. Cifras grandes, unidad y comparación. Nada de párrafos. La tipografía es Fraunces para títulos, Archivo para texto, IBM Plex Mono para datos.
 - **Subtítulos:** no se quema el texto completo. Se entrega `subtitulos.srt` para YouTube. Sólo se queman citas breves, términos o traducciones cuando aportan.
@@ -78,9 +81,9 @@ La clave se guarda en `elevenlabs.local.ini` (ignorado por Git) o en `.env` como
 ## 6. Sonido: ASMR de efectos, voz normal
 
 - **La voz no se susurra.** Alberto Rodríguez habla normal, seca y al frente. Si una toma suena susurrada, se descarta.
-- **El ASMR viene de los efectos:** foley de contacto, texturas close-mic, paneo binaural y sala decorrelacionada. La biblia está en [`SONIDO.md`](SONIDO.md).
+- **El ASMR viene de los efectos:** usa grabaciones cercanas y con licencia para los contactos principales. Edita una toma por acción en el mismo reloj que la imagen. Reserva la síntesis para maquetas y refuerzos puntuales. Consulta [`SONIDO.md`](SONIDO.md).
 - **Intro obligatoria:** todo episodio y todo preview empieza con 2 s de «USA AUDÍFONOS», sin voz, con foley binaural. No se salta en el máster.
-- **Cada efecto tiene causa y posición:** si la imagen no muestra el objeto, el sonido no está; si está, se coloca a un lado con intención.
+- **Cada efecto tiene causa y posición:** marca dónde y cuándo se produce, qué material interviene y cuándo termina. Conserva el ataque y la cola natural que permite el corte. Usa posición estéreo moderada y deja pausas de escucha.
 - **Mezcla:** voz a −16 LUFS integrados y −1,5 dBTP; ASMR 6–10 dB por debajo durante la voz y 0–4 dB por debajo en pausas; música mínima.
 - **Compatibilidad:** se revisa con audífonos (obligatorio) y en altavoz de teléfono (mono). Si en mono desaparece un efecto o la voz, hay cancelación de fase.
 - **Cansancio:** si a los 5 minutos el oído se cansa, se bajan agudos, se reduce la compresión o se espacian los efectos.

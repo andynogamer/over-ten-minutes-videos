@@ -15,6 +15,12 @@ Antes de dibujar, escribe:
 
 Si no puedes decir qué cambia, la escena no existe.
 
+### Del taller de Shorts al plano largo
+
+En el montaje de Vera, el agarre conserva su posición entre el personaje y el inserto. Aplica esa continuidad al 16:9 usando un anclaje para la palma y una oclusión donde los dedos pasan delante. La misma sombra une pie, utilería y superficie cuando hay apoyo. Mantén el encuadre fijo durante el ensayo para que el contacto pueda juzgarse por sí mismo.
+
+Marca en el timeline el primer cuadro de la anticipación, el cuadro del contacto y el primer cuadro en que se entiende el resultado. En el corte, conserva al menos un punto del objeto o un vector de movimiento que el ojo pueda seguir. Deja la imagen el tiempo necesario para leer la consecuencia. Si una espera se sostiene sólo por el desplazamiento de cámara, ensaya un corte o una acción motivada.
+
 ## 2. El teatro de papel
 
 - **Capas:** fondo (cielo, montañas), medio (arquitectura, paisaje), acción (personajes, objetos), primer término (rejas, hierbas, marcos). Cada capa tiene su sombra.
@@ -81,7 +87,7 @@ Antes de mostrar un capítulo:
 2. **Sólo voz, sin imagen.** ¿Se entiende el hilo? ¿Hay frases que sobran?
 3. **Con voz y subtítulos.** ¿Hay tiempo para leer la cifra y mirar la imagen? ¿El texto tapa algo importante?
 4. **A tamaño de teléfono y a 720p.** ¿Se distingue el detalle? ¿La letra se lee?
-5. **El corte más difícil, cuadro a cuadro.** ¿Se conserva la dirección de la mirada, el objeto o la forma?
+5. **El corte más difícil, cuadro a cuadro.** Inspecciona el cuadro anterior, el de contacto y el siguiente. Comprueba el apoyo, la sombra, la oclusión y la dirección que conserva el objeto.
 6. **El minuto más quieto.** ¿Qué se puede leer, oír o anticipar? Si no hay nada, se recorta o se anima un detalle con causa.
 
 Escribe en `REVISION.md`:

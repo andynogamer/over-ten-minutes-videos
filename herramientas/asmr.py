@@ -72,7 +72,7 @@ def paneo_binaural(x, pan: float, sr: int = 48000):
     """Panorama con diferencia de tiempo e intensidad entre oídos."""
     pan = float(np.clip(pan, -1, 1))
     n = len(x)
-    d = int(round(abs(pan) * 0.00062 * sr))
+    d = min(n, int(round(abs(pan) * 0.00062 * sr)))
     delays = np.zeros(d, dtype=np.float32)
     if pan < 0:
         izq = x
@@ -83,9 +83,9 @@ def paneo_binaural(x, pan: float, sr: int = 48000):
     # Ley de paneo constante y un poco de crossfeed para que no se sienta "partido".
     gl = np.sqrt((1 - pan) / 2 + 0.02)
     gr = np.sqrt((1 + pan) / 2 + 0.02)
-    izq = izq * gl + der * 0.10 * gr
-    der = der * gr + izq * 0.10 * gl
-    return np.stack([izq, der], axis=1).astype(np.float32)
+    izq = izq * gl
+    der = der * gr
+    return np.stack([izq + der * 0.10, der + izq * 0.10], axis=1).astype(np.float32)
 
 
 def reverb(x, sr=48000, mezcla=0.10):

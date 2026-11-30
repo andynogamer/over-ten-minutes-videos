@@ -68,8 +68,8 @@ Muestra escenas, caracteres y créditos estimados. No llama a la API.
 
 1. **Investigación.** `FUENTES.md` con fuentes primarias y alertas de rigor.
 2. **Guion.** `GUION.md` con narración, capítulos, tiempos y acciones. Puerta G1.
-3. **Prueba visual.** 30–60 s con la estética final. Puerta G2.
-4. **Voz provisional.** Edge TTS, gratuita, para la animática. La definitiva se aprueba en G4.
+3. **Formato.** Tras aprobar el guion, prepara 30–60 s de prueba y la animática del primer acto. Usa Edge TTS como voz provisional si hace falta. Puerta G2.
+4. **Voz definitiva.** Presenta el presupuesto y una muestra autorizada antes de producir por capítulos. Puerta G4.
 5. **Capítulos.** Un capítulo por lote; preview renderizado y revisión G3 antes del siguiente.
 6. **Mezcla y publicación.** SRT, capítulos, dos miniaturas y ficha.
 
@@ -78,6 +78,7 @@ Muestra escenas, caracteres y créditos estimados. No llama a la API.
 ```text
 src/motor/                 motor de dibujo, cámara, papel, mapas, cortes
 src/episodios/<slug>/      guion, escenas, timeline, composición de Remotion
+pruebas/materiales/        prueba de animación y foley independiente del piloto
 herramientas/              voz, tiempos, mezcla, render, subtítulos, capítulos
 public/fuentes/            Fraunces, Archivo, IBM Plex Mono, Caveat
 public/episodios/<slug>/   narración y mezcla final
@@ -86,16 +87,16 @@ out/                       pruebas y renders (ignorado por Git)
 
 ## Sonido ASMR y audífonos
 
-La voz de Alberto Rodríguez va **normal**, nunca susurrada. El ASMR viene de los efectos: foley close-mic, texturas de papel, piedra, agua, madera y tela, paneo binaural y sala decorrelacionada. Todo episodio y todo preview empieza con **2 segundos de «USA AUDÍFONOS»** y una secuencia binaural, sin voz.
+La voz de Alberto Rodríguez va a volumen conversacional, seca y al centro. El ASMR viene de grabaciones cercanas de materiales, editadas en los cuadros de contacto y colocadas según la posición del objeto. Todo episodio y preview empieza con **2 segundos de «USA AUDÍFONOS»** y foley estéreo, sin voz.
 
-La biblia de sonido está en [`SONIDO.md`](SONIDO.md). El motor está en `herramientas/asmr.py`; la mezcla en `herramientas/mezclar.py`.
+La [prueba de materiales](pruebas/materiales/README.md) ilustra el flujo con papel, piedra y agua. El diseño de mezcla está en [`SONIDO.md`](SONIDO.md).
 
 ```powershell
 npm run muestra     # genera timeline y narración de una escena ya sintetizada
 npm run mezcla      # mezcla la narración completa con ASMR
 ```
 
-La muestra de voz del prólogo ya está generada: 231 caracteres, 16,63 s, voz de Alberto Rodríguez. Para escucharla con el diseño ASMR:
+Si la muestra de voz del borrador está guardada en la caché local, estos comandos reproducen la mezcla anterior:
 
 ```powershell
 python herramientas/muestra.py --episodio la-ciudad-que-se-hunde
@@ -126,16 +127,16 @@ node herramientas/render.mjs --episodio la-ciudad-que-se-hunde --timeline out/ti
 - [x] Dossier histórico y científico con fuentes.
 - [x] Guion completo de ~15 minutos.
 - [x] Motor 16:9 y escenas de apertura, corte, mapa, título, capítulo y lago.
-- [x] Prueba visual de 24 s con intro de audífonos; G2 aprobada.
-- [x] Muestra de voz de Alberto Rodríguez (231 caracteres, 16,63 s).
-- [x] Diseño ASMR: foley binaural, sala decorrelacionada y mezcla estéreo.
+- [x] Prueba visual inicial de 24 s y muestra de voz de Alberto Rodríguez (231 caracteres, 16,63 s).
+- [x] Prueba independiente de materiales con foley grabado y sincronizado.
 - [x] Repositorio publicado en GitHub.
 - [ ] Guion aprobado (G1).
+- [ ] Formato revisado y animática del primer acto (G2).
 - [ ] Capítulos II–V.
 - [ ] Voz definitiva por capítulos (G4).
 - [ ] Mezcla, subtítulos y máster (G5).
 
-La composición `LaCiudadQueSeHunde` reproduce la **prueba de formato de 24 s** con el `tiempos.json` versionado. La muestra con voz y ASMR está en `out/muestra-asmr.mp4`. El guion completo está en [`GUION.md`](src/episodios/la-ciudad-que-se-hunde/GUION.md); las escenas de los capítulos II–V se añadirán después de cerrar G1. El plan de audio completo (12.132 caracteres) está en [`PLAN-AUDIO.md`](src/episodios/la-ciudad-que-se-hunde/PLAN-AUDIO.md).
+La composición `LaCiudadQueSeHunde` reproduce la prueba inicial de 24 s con el `tiempos.json` versionado. El [guion del piloto](src/episodios/la-ciudad-que-se-hunde/GUION.md) sigue en revisión. Consulta el [registro de puertas](src/episodios/la-ciudad-que-se-hunde/REVISION.md) y el [plan de audio](src/episodios/la-ciudad-que-se-hunde/PLAN-AUDIO.md).
 
 ## Documentos
 

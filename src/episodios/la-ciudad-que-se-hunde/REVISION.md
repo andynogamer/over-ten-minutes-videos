@@ -8,7 +8,7 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 |---|---|---|---|---|
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | Guion completo de 15:30 y fuentes | **Abierta** | 2026-11-29 | Pendiente de lectura |
-| **G2 · Formato** | Prueba visual de 24 s con intro de audífonos | **Aprobada** | 2026-11-29 | «La estética 16:9 funciona»; ASMR en efectos |
+| **G2 · Formato** | Prueba revisada de 30–60 s y animática del primer acto | Pendiente de G1 | 2026-11-29 | La persona pidió mejorar la animación y el ASMR de efectos del borrador. |
 | **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G1 | — | — |
 | **G4 · Voz** | Plan de caracteres, muestra, capítulos | Muestra generada | 2026-11-29 | 231 caracteres; pendiente de escucha |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
@@ -23,7 +23,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 
 ## G2 · Preguntas para la prueba visual
 
-**Archivo:** `out/prueba-formato.mp4` · 24 s · 1920 × 1080 · sin voz.  
+**Referencia del borrador:** `out/prueba-formato.mp4` · 24 s · 1920 × 1080 · sin voz.
+
 **Composición de Remotion:** `LaCiudadQueSeHunde` · 720 cuadros.  
 **Timeline versionado:** `src/episodios/la-ciudad-que-se-hunde/tiempos.json` (prueba; se reemplaza al generar la narración completa).
 
@@ -60,6 +61,8 @@ python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde
 ## Bitácora
 
 ### 2026-11-29
+
+- La persona pidió refinar el formato por la calidad de la animación y de los efectos ASMR. Se entregó una [prueba técnica de 12 s](../../../out/materiales/muestra-materiales.mp4), sin escenas ni voz del piloto. Queda pendiente su opinión sobre si el gesto se entiende y si el roce, el arrastre y la gota se sienten cercanos. La prueba formal de G2 sigue pendiente de G1.
 
 - Se cerró G0 con dos dossiers: histórico y científico.
 - Se escribió el guion completo y el desglose de 34 escenas.

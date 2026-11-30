@@ -1,6 +1,15 @@
 # Sonido ASMR de «Bajo la superficie»
 
-La voz no se susurra. **Alberto Rodríguez habla normal, al frente y con claridad.** El ASMR viene de los efectos: foley de contacto, texturas cercanas, paneo binaural y un campo estéreo que sólo se disfruta con audífonos.
+**Alberto Rodríguez habla a volumen conversacional, al centro y con claridad.** El ASMR viene del foley de contacto grabado cerca: la fricción antes de que ceda el papel, el grano del mineral y la breve cola de una gota.
+
+## Cómo editar un contacto
+
+1. Marca en el montaje el cuadro en que se tocan los materiales y el cuadro de suelta. En roces, conserva el cambio de presión desde que empieza a moverse el objeto hasta que se detiene.
+2. Escoge una toma propia o con licencia compatible con YouTube. Recorta el tramo útil y guarda autor, enlace, licencia y tratamiento. Conserva la diferencia entre el ataque, el roce y la cola. Haz fades cortos en los extremos.
+3. Sitúa el directo cerca del lado del objeto. Cambia el paneo sólo si la fuente cruza el encuadre. Para la sala usa un nivel discreto y una pista aparte; reserva los graves sostenidos para una causa audible.
+4. Escucha el contacto en solo, en mezcla y en mono. Si parece un pitido, aire continuo o un golpe fuera de cuadro, cambia la toma o la marca antes de subir el nivel. El silencio entre contactos deja oír sus colas.
+
+El arreglo `foley` del timeline define `archivo` (relativo al JSON), `cuadro` de inicio, `fin` exclusivo opcional, `paneo` de −1 a 1, `paneo_final` opcional y `pico_dbfs` por contacto. Con ese arreglo, la mezcla usa los contactos declarados. Los timelines anteriores siguen siendo reproducibles con la síntesis del borrador.
 
 ## Regla de oro
 
@@ -12,24 +21,13 @@ Si al escuchar el episodio con audífonos el espectador no siente que los objeto
 
 ## Intro obligatoria: «USA AUDÍFONOS»
 
-Todo episodio y todo preview empieza con **2 segundos** de:
-
-1. Fondo de sala muy bajo.
-2. Dos golpes de madera, uno en cada oído.
-3. Papel que se desliza de izquierda a derecha.
-4. Una gota de agua ligeramente a la derecha.
-5. Una campana suave al centro.
-6. Un golpe grave de piedra que cierra.
-
-En pantalla: auriculares dibujados, **«USA AUDÍFONOS»** y una línea: «Este episodio está mezclado en estéreo. Los efectos están a los lados». Sin voz en la intro: el sonido es el mensaje.
-
-La intro se implementa en `herramientas/asmr.py` (`intro_audifonos`) y en la escena `auriculares` de `acto0.mjs`. No se salta en el máster.
+Todo episodio y preview empieza con **2 segundos** de «USA AUDÍFONOS» sin voz. Usa uno o dos contactos visibles con posiciones diferenciables. En la prueba de materiales, el roce sigue una tira de papel que atraviesa el plano.
 
 ## Campo estéreo
 
 - **Paneo binaural:** diferencia de tiempo (hasta 0,62 ms) y de intensidad entre oídos. No es un simple `pan` de mesa.
 - **Sala decorrelacionada:** las dos orejas reciben texturas distintas; el centro se reserva para la voz.
-- **Ensanchado mid/side:** un retardo corto (4,5 ms) y un filtro alto para abrir la cama sin perder el centro.
+- **Posición del contacto:** asigna el paneo al directo. La pista editada por cuadros conserva ese paneo al mezclar.
 - **Compatible con mono:** si se suma a mono, no debe haber cancelación ni pérdida de la voz. Se revisa en altavoz de teléfono.
 - **Movimiento:** los efectos pueden viajar de un lado al otro, pero no deben marear ni tapar una palabra.
 
@@ -48,17 +46,16 @@ La intro se implementa en `herramientas/asmr.py` (`intro_audifonos`) y en la esc
 
 Cada efecto tiene una **causa visible** y una **posición** en el encuadre. No se ponen sonidos "porque suenan bien": si la imagen no muestra el objeto, el sonido no está.
 
-## Mapa por tipo de escena
+## Materiales y causas posibles
 
 | Escena | Cama | Contactos | Movimiento |
 |---|---|---|---|
-| `catedral` | sala baja, drone de 55 Hz | polvo de piedra, papel, campana lejana | gota a la derecha; papel a la izquierda |
-| `corte` | tierra y sub de 42 Hz | grava, gota, crujido de presión | gota de un lado al otro |
+| `catedral` | aire de la plaza si se oye | grava desplazada por un pie | sigue el lado del apoyo |
+| `corte` | silencio o aire discreto | granos que ceden, si se dibuja el movimiento | posición de la junta que se abre |
 | `mapa1519` | papel y sala | mapa que se despliega, lápiz, madera | papel de izquierda a derecha |
 | `lago` | agua y juncos | ola, canoa, remo, ave | agua a ambos lados; remo a la derecha |
-| `titulo` | drone corto | papel, golpe de piedra | centro |
-| `capitulo` | sala | página, campana | página a la derecha |
-| `auriculares` | sala | madera, papel, gota, campana | secuencia binaural completa |
+| `titulo` o `capitulo` | silencio | página, si se ve girar | sigue el borde de la página |
+| `auriculares` | silencio | contacto visible de la intro | presentación breve del estéreo |
 
 ## Niveles
 
@@ -71,8 +68,8 @@ Cada efecto tiene una **causa visible** y una **posición** en el encuadre. No s
 ## Proceso de mezcla
 
 1. Generar la narración normal (ElevenLabs, voz de Alberto).
-2. Construir la cama ASMR con `herramientas/asmr.py` a partir de `tiempos.json`.
-3. Colocar contactos al inicio de cada escena y en los cambios de objeto.
+2. Montar las grabaciones en `tiempos.json` con una marca por contacto.
+3. Escuchar los ataques contra la imagen y corregir los desfases.
 4. Bajar la cama con la envolvente de voz, sin que desaparezca.
 5. Normalizar a −16 LUFS y true peak −1,5.
 6. Escuchar con audífonos **y** en altavoz de teléfono.
@@ -89,8 +86,8 @@ Cada efecto tiene una **causa visible** y una **posición** en el encuadre. No s
 
 ## Herramientas
 
-- `herramientas/asmr.py`: síntesis de foley, paneo binaural, sala, intro y pista por escena.
-- `herramientas/mezclar.py`: mezcla voz + ASMR, ducking y loudness.
+- `herramientas/asmr.py`: paneo binaural y síntesis del borrador.
+- `herramientas/mezclar.py`: contactos por cuadro, mezcla con voz y exportación aislada con `--solo-foley`.
 - `herramientas/muestra.py`: genera una muestra de una escena con intro y cola.
 - `npm run muestra` / `python herramientas/muestra.py --episodio <slug>`.
 
