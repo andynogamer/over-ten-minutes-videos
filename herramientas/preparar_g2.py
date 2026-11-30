@@ -1,16 +1,19 @@
 """Prepara el montaje de G2 v2 con voz de párrafo, cortes por palabra y foley por cuadro."""
 from __future__ import annotations
 
+import argparse
 import asyncio
 import math
 import os
 from pathlib import Path
+import subprocess
 import re
 import unicodedata
 
 import numpy as np
 
 from comun import RAIZ, agrupar_en_frases, cargar_json, convertir_a_wav, escribir_srt, escribir_wav, guardar_json, leer_wav
+from preparar_voz_episodio import GUION_VOZ, TOMAS, leer_bloques
 from voz_edge import sintetizar
 
 EPISODIO = RAIZ / "src/episodios/la-ciudad-que-se-hunde"
@@ -76,19 +79,44 @@ RECURSOS = {
 
 
 def narracion():
-    guion = (EPISODIO / "GUION.md").read_text(encoding="utf-8")
-    if "Guion v3" not in guion:
-        raise ValueError("El montaje corresponde al guion v3 aprobado.")
-    pasaje = guion.split("## 0:00", 1)[1].split("## 3:35", 1)[0]
-    return [linea.strip() for linea in pasaje.splitlines()[1:]
-            if linea.strip() and not linea.startswith(("#", "*"))]
+    return [parrafo for _, parrafos in leer_bloques()[:2] for parrafo in parrafos]
 
 
-async def tomas(textos):
+def tomas_eleven(textos):
+    guion = cargar_json(GUION_VOZ)
+    escenas = [e for e in guion["escenas"] if e["capitulo"] == 1][:len(textos)]
+    if [e["voz"] for e in escenas] != textos:
+        raise ValueError("El lote de voz no corresponde al guion aprobado.")
+    marcas = cargar_json(TOMAS / "palabras.json")["escenas"]
+    faltan = [e["id"] for e in escenas if e["id"] not in marcas]
+    if faltan:
+        raise ValueError("Faltan tomas de ElevenLabs: " + ", ".join(faltan))
+    tomas = []
+    for e in escenas:
+        id_toma = e["id"]
+        wav = TOMAS / "voz" / (id_toma + ".wav")
+        pcm, hz = leer_wav(wav)
+        if hz != HZ or not marcas[id_toma]["palabras"]:
+            raise ValueError(f"Toma sin audio a 48 kHz o sin marcas: {id_toma}")
+        tomas.append((pcm, marcas[id_toma]["palabras"]))
+    return tomas
+
+
+def preparar_dialogo(pista, salida):
+    cruda = salida / "narracion-cruda.wav"
+    escribir_wav(cruda, pista, HZ)
+    subprocess.run([
+        "ffmpeg", "-v", "error", "-y", "-i", str(cruda),
+        "-af", "highpass=f=70,acompressor=threshold=0.18:ratio=1.5:attack=15:release=95",
+        "-c:a", "pcm_s16le", str(salida / "narracion.wav"),
+    ], check=True)
+
+
+async def tomas(textos, salida):
     conexiones = asyncio.Semaphore(3)
 
     async def tomar(indice, texto):
-        mp3 = SALIDA / f"voz-{indice:02}.mp3"
+        mp3 = salida / f"voz-{indice:02}.mp3"
         palabras_path = mp3.with_suffix(".json")
         wav = mp3.with_suffix(".wav")
         if mp3.is_file() and palabras_path.is_file():
@@ -108,12 +136,13 @@ async def tomas(textos):
     return await asyncio.gather(*(tomar(i, texto) for i, texto in enumerate(textos)))
 
 
-def unir_voz(audio, textos):
+def unir_voz(audio, textos, eleven=False):
     """Acorta esperas del sintetizador procurando dejar completas las terminaciones."""
     partes = [np.zeros(HZ * 2, dtype=np.float32)]
     marcas = []
     cursor = HZ * 2
-    pausa_parrafo = .56
+    pausa_parrafo = .50 if eleven else .56
+    umbral_pausa = .85 if eleven else .63
     for indice, ((pcm, palabras), texto) in enumerate(zip(audio, textos)):
         originales = texto.split()
         if len(originales) == len(palabras):
@@ -124,9 +153,9 @@ def unir_voz(audio, textos):
         for anterior, siguiente in zip(palabras, palabras[1:]):
             termina = anterior["a"] + anterior["d"]
             hueco = siguiente["a"] - termina
-            if hueco <= .63:
+            if hueco <= umbral_pausa:
                 continue
-            guarda = .57 if anterior["t"].endswith("?") else .49
+            guarda = .68 if eleven else .57 if anterior["t"].endswith("?") else .49
             # Corta en el centro del hueco, conservando margen en ambas orillas.
             hasta = round((termina + guarda * .64) * HZ)
             desde = round((siguiente["a"] - guarda * .36) * HZ)
@@ -153,11 +182,11 @@ def normaliza(texto):
     return "".join(x for x in letras if x.isalnum())
 
 
-def marcar_cortes(palabras):
+def marcar_cortes(palabras, montaje):
     claves = [normaliza(p["t"]) for p in palabras]
     inicio = 0
     cortes = [0, 2 * FPS]
-    for frase, plano, _ in MONTAJE[1:]:
+    for frase, plano, _ in montaje[1:]:
         ancla = [normaliza(t) for t in frase.split()]
         try:
             i = next(i for i in range(inicio + 1, len(claves))
@@ -169,44 +198,62 @@ def marcar_cortes(palabras):
     return cortes
 
 
-def contacto(nombre, cuadro, inicio, final, pico, fin):
+def contacto(nombre, cuadro, inicio, final, pico, fin, salida):
     return {
-        "archivo": Path(os.path.relpath(RECURSOS[nombre], SALIDA)).as_posix(),
+        "archivo": Path(os.path.relpath(RECURSOS[nombre], salida)).as_posix(),
         "cuadro": cuadro, "fin": fin, "paneo": inicio, "paneo_final": final, "pico_dbfs": pico,
     }
 
 
 def main():
-    SALIDA.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--elevenlabs", action="store_true", help="monta tomas locales ya generadas")
+    parser.add_argument("--muestra", action="store_true", help="monta sólo la primera toma de ElevenLabs")
+    args = parser.parse_args()
+    if args.muestra and not args.elevenlabs:
+        parser.error("--muestra requiere --elevenlabs")
+    salida = RAIZ / "out/g4-acto1" if args.elevenlabs else SALIDA
+    if args.muestra:
+        salida /= "muestra"
+    salida.mkdir(parents=True, exist_ok=True)
     textos = narracion()
-    pista, palabras = unir_voz(asyncio.run(tomas(textos)), textos)
+    montaje = MONTAJE
+    if args.muestra:
+        textos = textos[:1]
+        montaje = MONTAJE[:5]  # Los cinco planos que corresponden al primer párrafo.
+    audio = tomas_eleven(textos) if args.elevenlabs else asyncio.run(tomas(textos, salida))
+    pista, palabras = unir_voz(audio, textos, eleven=args.elevenlabs)
     cuadros = math.ceil(len(pista) / MUESTRAS_POR_CUADRO)
-    cortes = marcar_cortes(palabras) + [cuadros]
+    cortes = marcar_cortes(palabras, montaje) + [cuadros]
     escenas = [{"id": "auriculares", "desde": 0, "hasta": 60, "contactos": [18]}]
-    foley = [contacto("papel", 18, -.65, .48, -14, 60)]
-    for i, (_, id_plano, efectos) in enumerate(MONTAJE, start=1):
+    foley = [contacto("papel", 18, -.65, .48, -14, 60, salida)]
+    for i, (_, id_plano, efectos) in enumerate(montaje, start=1):
         desde, hasta = cortes[i:i + 2]
         contactos = []
         for nombre, u, izq, der, nivel in efectos:
-            cuadro = min(hasta - 12, desde + round((hasta - desde) * u))
+            cuadro = max(desde, min(hasta - 12, desde + round((hasta - desde) * u)))
             contactos.append(cuadro - desde)
-            foley.append(contacto(nombre, cuadro, izq, der, nivel, hasta))
+            foley.append(contacto(nombre, cuadro, izq, der, nivel, hasta, salida))
         escenas.append({"id": id_plano, "desde": desde, "hasta": hasta, "contactos": contactos})
         print(f"{id_plano:13} {desde / FPS:6.2f}–{hasta / FPS:6.2f} s")
-    muestra = next(e["hasta"] for e in escenas if e["id"] == "doscalles")
-    if not (30 <= muestra / FPS <= 60 and cuadros < 240 * FPS):
-        raise ValueError("Duración fuera del tramo aprobado para G2.")
+    muestra = next((e["hasta"] for e in escenas if e["id"] == "doscalles"), cuadros)
+    if cuadros > 240 * FPS or (not args.elevenlabs and not 30 <= muestra / FPS <= 60):
+        raise ValueError("Duración fuera del tramo aprobado.")
     grupos = [{"a": grupo[0]["a"], "b": grupo[-1]["a"] + grupo[-1]["d"],
                "texto": " ".join(p["t"] for p in grupo)}
               for grupo in agrupar_en_frases(palabras, maximo=83)]
-    guardar_json(SALIDA / "tiempos.json", {
+    guardar_json(salida / "tiempos.json", {
         "fps": FPS, "ancho": 1920, "alto": 1080, "frames": cuadros, "frames_muestra": muestra,
         "escenas": escenas, "foley": foley,
     })
-    escribir_wav(SALIDA / "narracion.wav", np.pad(pista, (0, cuadros * MUESTRAS_POR_CUADRO - len(pista))), HZ)
-    escribir_srt(grupos, SALIDA / "primer-acto.srt")
-    escribir_srt([g for g in grupos if g["b"] <= muestra / FPS], SALIDA / "prueba-visual.srt")
-    print(f"Muestra: {muestra / FPS:.2f} s. Primer acto: {cuadros / FPS:.2f} s.")
+    pista = np.pad(pista, (0, cuadros * MUESTRAS_POR_CUADRO - len(pista)))
+    if args.elevenlabs:
+        preparar_dialogo(pista, salida)
+    else:
+        escribir_wav(salida / "narracion.wav", pista, HZ)
+        escribir_srt([g for g in grupos if g["b"] <= muestra / FPS], salida / "prueba-visual.srt")
+    escribir_srt(grupos, salida / ("muestra.srt" if args.muestra else "primer-acto.srt"))
+    print(f"Montaje: {cuadros / FPS:.2f} s. Archivos: {salida}")
 
 
 if __name__ == "__main__":

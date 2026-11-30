@@ -1,62 +1,37 @@
-# Plan de audio · La ciudad que se hunde
+# Plan de voz · La ciudad que se hunde
 
-Este plan se calcula sobre el guion completo (`GUION.md`), no sobre la prueba de 22 s. No se ha llamado a la API.
+Guion v3 aprobado. Voz de Alberto Rodríguez con `eleven_multilingual_v2`, idioma `es`, estabilidad 0,43, similitud 0,75 y estilo 0,12. Cada toma corresponde a un párrafo. La alineación de ElevenLabs vuelve a colocar los cortes de imagen, los contactos y los subtítulos.
 
-## Voz
+## Dirección del primer acto
 
-| Campo | Valor |
-|---|---|
-| Voz | Alberto Rodríguez (`l1zE9xgNpUTaQCZzpNJa`) |
-| Modelo | `eleven_multilingual_v2` |
-| Idioma | `es` |
-| Estabilidad | 0,5 |
-| Velocidad de referencia | 150–160 palabras por minuto |
+- **La mujer y la grieta.** Empezar con la cercanía de una escena cotidiana. Dejar respirar el apoyo del zapato y sostener la curiosidad en la pregunta.
+- **El pozo y la arcilla.** Explicar con calma. Dar peso a «presión» y «se comprime» para que cada verbo coincida con el cambio visible.
+- **La ciudad entre canales.** Recuperar energía al abrir el mapa, separar los nombres de los lagos y mantener claridad en «Nezahualcóyotl» y «Chapultepec».
+- **El suministro interrumpido.** Entrar con gravedad contenida. Hacer espacio tras el corte del acueducto y pasar a la inundación con una cadencia firme.
+- **Mezcla.** Voz seca y centrada, filtro de graves a 70 Hz y compresión suave 1,5:1. Objetivo de −16 LUFS y techo de −1,5 dBTP para la mezcla. Los pasos, la madera y el remo conservan posiciones propias.
 
-## Caracteres por capítulo
+## Presupuesto
 
-| Tramo | Palabras | Caracteres aprox. | Créditos aprox. |
-|---|---:|---:|---:|
-| Prólogo | 198 | 1.077 | 1.077 |
-| I. El lago | 295 | 1.711 | 1.711 |
-| II. La guerra contra el agua | 306 | 1.795 | 1.795 |
-| III. El suelo que se acuerda | 415 | 2.318 | 2.318 |
-| IV. La ciudad partida | 411 | 2.372 | 2.372 |
-| V. El arreglo | 378 | 2.169 | 2.169 |
-| Epílogo | 136 | 690 | 690 |
-| **Total** | **2.139** | **12.132** | **12.132** |
-
-**Nota:** 1 crédito por carácter es la equivalencia estándar de `eleven_multilingual_v2`; el costo real depende del plan contratado. Los caracteres incluyen espacios y puntuación. La cifra es una estimación de planificación, no una factura.
-
-## Estrategia de gasto
-
-1. **Muestra:** prólogo, escena `frio-01` (231 caracteres). **Ya generada:** 16,63 s, 43 palabras. Sirve para escuchar timbre, ritmo y pronunciación de «Catedral Metropolitana», «Nezahualcóyotl» y las cifras.
-2. **Primer lote:** capítulo I completo (1.711 caracteres). Se escucha con el preview visual.
-3. **Lotes siguientes:** un capítulo por vez, después de la revisión G3 de cada uno. No se genera el episodio completo de una vez.
-4. **Caché:** cada texto idéntico se reutiliza; si se corrige una frase, sólo se paga esa escena.
-5. **Provisional:** la animática usa Edge TTS (`es-MX-JorgeNeural`), gratuito, para no gastar créditos antes de la aprobación visual.
-
-## Antes de generar
-
-- [ ] G1 aprobado (guion). → **Pendiente**; la muestra se generó por autorización expresa.
-- [x] G2 aprobado (prueba visual). → **Aprobada**.
-- [x] Clave nueva en `elevenlabs.local.ini` o `.env`.
-- [x] Plan mostrado y confirmado por la persona.
-- [ ] Muestra escuchada y aprobada.
+- Guion completo · **10.073 caracteres** en 26 tomas.
+- Primer acto · **2.750 caracteres** en 7 tomas.
+- Muestra de la apertura, `v3-t01-p01` · **298 caracteres** ya sintetizados. La [muestra mezclada](../../../out/g4-acto1/muestra/muestra-alberto.m4a) dura 22,93 s con la intro. Mide −16,0 LUFS y −4,4 dBTP.
+- Primer acto después de aprobar la muestra · **2.452 caracteres adicionales** si se conservan los ajustes y se reutiliza la toma de caché. Los créditos se estiman a razón de uno por carácter y se liquidan según la cuenta. [Precios de ElevenLabs](https://elevenlabs.io/pricing?price.section=automatic_dubbing)
 
 ## Comandos
 
 ```powershell
-# Plan: no llama a la API
-python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde
-
-# Muestra del prólogo (sólo con confirmación)
-python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --escena frio-01 --confirmar
-
-# Capítulo I (sólo después de aprobar la muestra)
-python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --capitulo 1 --confirmar
-
-# Estado de lo generado
-python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --estado
+python herramientas/preparar_voz_episodio.py
+$guionVoz = 'out/elevenlabs/la-ciudad-que-se-hunde/guion-v3.json'
+python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --guion $guionVoz --capitulo 1
 ```
 
-La clave **no** se guarda en este archivo ni en el repositorio.
+Tras aprobar la muestra y autorizar el lote:
+
+```powershell
+python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --guion $guionVoz --capitulo 1 --confirmar
+python herramientas/preparar_g2.py --elevenlabs
+python herramientas/mezclar.py --episodio la-ciudad-que-se-hunde --timeline out/g4-acto1/tiempos.json --narracion out/g4-acto1/narracion.wav --salida out/g4-acto1/mezcla.m4a
+node herramientas/render.mjs --timeline out/g4-acto1/tiempos.json --pelicula src/episodios/la-ciudad-que-se-hunde/g2/pelicula.mjs --audio out/g4-acto1/mezcla.m4a --salida out/g4-acto1/primer-acto.mp4 --limpio
+```
+
+La revisión del acto se hace en un solo MP4 con SRT separado. El siguiente acto espera la respuesta de la persona.

@@ -8,9 +8,9 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 |---|---|---|---|---|
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
-| **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Abierta** | 2026-11-29 | La persona pidió rehacer la v1 por detalle, estilo, ritmo y tono. La v2 está en revisión. |
-| **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G2 | — | — |
-| **G4 · Voz** | Plan de caracteres, muestra, capítulos | Muestra generada | 2026-11-29 | 231 caracteres; pendiente de escucha |
+| **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
+| **G3 · Capítulo** | Preview del primer acto con voz de Alberto | Tras aprobación de la muestra G4 | 2026-11-29 | Revisión de un MP4 por acto. |
+| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [muestra de Alberto](../../../out/g4-acto1/muestra/muestra-alberto.m4a) | **Abierta** | 2026-11-29 | 298 caracteres sintetizados. Pendiente de aprobación del tono, ritmo y lote restante. |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -25,33 +25,12 @@ La persona pidió rehacer el primer acto con el detalle y la actuación del tall
 - [Animática de 3:01](../../../out/g2-v2/primer-acto.mp4) · Narración completa de «La grieta» y «La ciudad entre canales», a partir del guion v3 aprobado.
 - [Comandos de regeneración, referencias y licencias del foley](g2/README.md). Ambas piezas tienen voz Edge provisional en español de México y SRT separado.
 
-1. ¿La plaza, los personajes y los insertos recuperan el acabado del canal?
-2. ¿Se sienten naturales el tono y las pausas de la voz, y las acciones se alcanzan a leer?
-3. ¿Apruebas esta versión del formato para pasar al preview del primer capítulo?
+La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta revisión se entrega un solo video por acto.
 
-## G4 · Plan de audio
+## G4 · Voz del primer acto
 
-Se completa al ejecutar:
-
-```powershell
-python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde
-```
-
-| Concepto | Valor |
-|---|---|
-| Voz | Alberto Rodríguez (`l1zE9xgNpUTaQCZzpNJa`) |
-| Modelo | `eleven_multilingual_v2` |
-| Estabilidad | 0,5 |
-| Caracteres del episodio | ~12.132 |
-| Créditos estimados | ~12.132 (1 carácter = 1 crédito) |
-| Muestra propuesta | Escena `frio-01` (prólogo, 231 caracteres) |
-| Coste de la muestra | ~231 créditos |
-| Muestra generada | 2026-11-29 · 16,63 s · 43 palabras |
-| Estado | Pendiente de escucha y aprobación |
-
-**Nota de la clave:** la clave actual permite Text to Speech (la muestra se generó), pero no `user_read`; por eso `--cuenta` devuelve 401. Para consultar créditos disponibles hay que añadir el permiso **User Read** en ElevenLabs. No es necesario para generar voz.
-
-**Regla:** no se genera la muestra hasta que la persona lo autorice. No se genera un capítulo hasta que apruebe la muestra. No se genera el episodio completo de una vez.
+- **2026-11-29** · Se presentó el [plan de la voz](PLAN-AUDIO.md). La indicación de usar ElevenLabs se aplicó a una toma de apertura, de 298 caracteres. La [muestra mezclada](../../../out/g4-acto1/muestra/muestra-alberto.m4a) usa voz normal y foley por cuadro.
+- **Pregunta de revisión** · ¿Se aprueban la intención de la apertura, el nivel de la voz y el lote de 2.452 caracteres adicionales estimados para completar el primer acto?
 
 ## Bitácora
 

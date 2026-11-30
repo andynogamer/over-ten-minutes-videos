@@ -201,6 +201,7 @@ def generar_una(escena: dict, voz: str, modelo: str, ajustes_voz: dict, idioma: 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--episodio", required=True)
+    parser.add_argument("--guion", type=Path, help="guion de voz alternativo, con lotes y marcas en out/")
     parser.add_argument("--escena", action="append", help="genera sólo esta escena (se puede repetir)")
     parser.add_argument("--capitulo", type=int, help="genera sólo las escenas de este capítulo")
     parser.add_argument("--confirmar", action="store_true",
@@ -211,16 +212,22 @@ def main() -> None:
 
     slug = args.episodio
     dir_ep = ruta_episodio(slug)
-    guion = cargar_json(dir_ep / "guion.json")
+    guion = cargar_json(args.guion or dir_ep / "guion.json")
     ajustes = cargar_ajustes()
     config = guion.get("voz", {})
     voz = config.get("idVoz") or config.get("id") or ajustes.get("voz_id") or VOZ_POR_DEFECTO
     modelo = config.get("modelo") or ajustes.get("modelo") or MODELO_POR_DEFECTO
     estabilidad = float(config.get("estabilidad", ajustes.get("estabilidad") or 0.5))
     idioma = config.get("idioma", "es")
+    ajustes_voz = {
+        "stability": estabilidad, "similarity_boost": 0.75,
+        "style": float(config.get("estilo", 0.0)), "use_speaker_boost": True,
+    }
+    trabajo = RAIZ / "out" / "elevenlabs" / slug
+    lote = trabajo / args.guion.stem if args.guion else None
 
     if args.estado:
-        estado(guion, dir_ep)
+        estado(guion, lote or dir_ep)
         return
 
     if args.cuenta:
@@ -240,7 +247,7 @@ def main() -> None:
         print("No hay escenas con voz para los filtros indicados.")
         return
     total, n = plan(guion, escenas, {"modelo": modelo})
-    print(f"\nVoz: {voz} · modelo: {modelo} · estabilidad: {estabilidad} · idioma: {idioma}")
+    print(f"\nVoz: {voz} · modelo: {modelo} · estabilidad: {estabilidad} · estilo: {ajustes_voz['style']} · idioma: {idioma}")
     print(f"Escenas a generar: {n}")
 
     if not args.confirmar:
@@ -262,22 +269,20 @@ def main() -> None:
         print("No se genera el episodio completo de una sola vez.", file=sys.stderr)
         sys.exit(2)
 
-    dir_voz = RAIZ / "public" / "episodios" / slug / "voz"
-    cache_path = RAIZ / "out" / "elevenlabs" / slug / "cache.sqlite"
+    dir_voz = lote / "voz" if lote else RAIZ / "public" / "episodios" / slug / "voz"
+    cache_path = trabajo / "cache.sqlite"
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(cache_path) as cache:
         cache.execute("CREATE TABLE IF NOT EXISTS tomas (firma TEXT PRIMARY KEY, wav BLOB, marcas TEXT)")
         for e in escenas:
             print(f"Generando {e['id']} ({len(e['voz'])} caracteres)…", flush=True)
             n_palabras, reutilizada = generar_una(
-                e, voz, modelo,
-                {"stability": estabilidad, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True},
-                idioma, ajustes["api_key"], cache, dir_voz,
+                e, voz, modelo, ajustes_voz, idioma, ajustes["api_key"], cache, dir_voz,
             )
             print(f"  {'reutilizada de caché' if reutilizada else 'generada'} · {n_palabras} palabras")
 
     # Conserva las marcas de todas las escenas ya generadas.
-    marcas_path = dir_ep / "palabras.json"
+    marcas_path = (lote or dir_ep) / "palabras.json"
     marcas = cargar_json(marcas_path) if marcas_path.exists() else {"escenas": {}}
     marcas.setdefault("escenas", {})
     for e in escenas:
@@ -287,14 +292,15 @@ def main() -> None:
         with sqlite3.connect(cache_path) as cache:
             fila = cache.execute(
                 "SELECT marcas FROM tomas WHERE firma=?",
-                (firma(e["voz"].strip(), voz, modelo,
-                       {"stability": estabilidad, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True},
-                       idioma),),
+                (firma(e["voz"].strip(), voz, modelo, ajustes_voz, idioma),),
             ).fetchone()
         palabras = json.loads(fila[0]) if fila else []
         marcas["escenas"][e["id"]] = {"palabras": palabras, "duracion": round(len(datos) / hz, 4)}
     marcas.update({"voz": voz, "modelo": modelo, "estabilidad": estabilidad, "idioma": idioma})
     guardar_json(marcas_path, marcas)
+    if lote:
+        print(f"Voz y marcas para montar el lote: {lote}")
+        return
 
     faltan = [e["id"] for e in guion["escenas"] if e.get("voz", "").strip()
               and not marcas["escenas"].get(e["id"], {}).get("palabras")]
