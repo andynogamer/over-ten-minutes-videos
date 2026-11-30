@@ -4,7 +4,20 @@ import {
   staticFile, useCurrentFrame,
 } from 'remotion';
 import {pintar} from './pelicula.mjs';
+import {configurar} from '../../motor/tinta.mjs';
 import tiempos from './tiempos.json';
+
+let configurado = false;
+function prepararLienzo() {
+  if (configurado) return;
+  configurar((w, h) => {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    return c;
+  });
+  configurado = true;
+}
 
 const FUENTES = `
 @font-face{font-family:"Fraunces";src:url("${staticFile('fuentes/Fraunces.ttf')}") format("truetype");font-weight:100 900;font-display:block}
@@ -28,6 +41,7 @@ function Pelicula({subtitulos = false, audio = false}) {
 
   useLayoutEffect(() => {
     if (ref.current && listo) {
+      prepararLienzo();
       pintar(ref.current, frame, tiempos, {subtitulos});
     }
   }, [frame, listo, subtitulos]);

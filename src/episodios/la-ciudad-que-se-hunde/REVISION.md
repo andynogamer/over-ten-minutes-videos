@@ -23,6 +23,10 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 
 ## G2 · Preguntas para la prueba visual
 
+**Archivo:** `out/prueba-formato.mp4` · 22 s · 1920 × 1080 · sin voz.  
+**Composición de Remotion:** `LaCiudadQueSeHunde` · 660 cuadros.  
+**Timeline versionado:** `src/episodios/la-ciudad-que-se-hunde/tiempos.json` (prueba; se reemplaza al generar la narración completa).
+
 1. ¿La estética de papel funciona en 16:9?
 2. ¿La catedral y el corte del subsuelo se leen a tamaño de móvil?
 3. ¿El mapa de 1519 se entiende sin explicación?

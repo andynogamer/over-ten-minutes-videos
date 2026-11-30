@@ -96,16 +96,21 @@ def main() -> None:
         print("Repite el comando con --confirmar (idealmente con --capitulo N).")
         return
 
-    marcas: dict[str, dict] = {}
+    escenas_todas = guion["escenas"]
+    objetivo = escenas_todas
+    if args.capitulo is not None:
+        objetivo = [e for e in escenas_todas if int(e.get("capitulo", 0)) == args.capitulo]
+
+    marcas_path = dir_ep / "palabras.json"
+    marcas = cargar_json(marcas_path).get("escenas", {}) if marcas_path.exists() else {}
     cursor = pausa_inicial
     hz = 48000
 
-    for escena in guion["escenas"]:
+    for escena in objetivo:
         texto = escena.get("voz", "").strip()
         if not texto:
             segundos = float(escena.get("silencio", 2.0))
-            marcas[escena["id"]] = {"inicio": cursor, "fin": cursor + segundos, "palabras": []}
-            cursor += segundos
+            marcas[escena["id"]] = {"palabras": [], "duracion": segundos}
             print(f"{escena['id']:28} silencio {segundos:.2f}s")
             continue
 
@@ -121,22 +126,46 @@ def main() -> None:
             "inicio": round(cursor, 4),
             "fin": round(cursor + dur + pausa, 4),
             "palabras": palabras,
+            "duracion": round(dur, 4),
         }
         cursor += dur + pausa
         print(f"{escena['id']:28} {dur:.2f}s + pausa {pausa:.2f}s")
 
-    duracion = cursor + cola
+    faltan = [e["id"] for e in escenas_todas if e.get("voz", "").strip()
+              and not marcas.get(e["id"], {}).get("palabras")]
+    guardar_json(marcas_path, {
+        "voz": voz, "rate": rate, "pitch": pitch, "fps": fps,
+        "duracion": 0, "escenas": marcas,
+    })
+    if args.capitulo is not None or faltan:
+        print(f"\nMarcas guardadas para {len(objetivo)} escena(s).")
+        if faltan:
+            print(f"Faltan {len(faltan)} escenas de voz: {', '.join(faltan)}")
+        print("Todavía no se arma la pista completa ni se reemplaza tiempos.json.")
+        print("Genera el resto por capítulos antes del render con voz.")
+        return
 
-    # Une la pista con la misma separación que la línea de tiempo.
+    # Todas las escenas tienen voz: arma la pista continua.
+    duracion = cursor + cola
     partes = [silencio(pausa_inicial, hz)]
-    for escena in guion["escenas"]:
+    for escena in escenas_todas:
         texto = escena.get("voz", "").strip()
         if not texto:
-            partes.append(silencio(float(escena.get("silencio", 2.0)), hz))
+            segundos = float(escena.get("silencio", 2.0))
+            marcas[escena["id"]] = {
+                "inicio": round(cursor, 4), "fin": round(cursor + segundos, 4),
+                "palabras": [], "duracion": segundos,
+            }
+            partes.append(silencio(segundos, hz))
+            cursor += segundos
             continue
         datos, _ = leer_wav(trabajo / f"{escena['id']}.wav")
+        pausa = float(escena.get("pausa", guion.get("pausaEscena", 0.45)))
+        marcas[escena["id"]]["inicio"] = round(cursor, 4)
+        marcas[escena["id"]]["fin"] = round(cursor + len(datos) / hz + pausa, 4)
         partes.append(datos.astype("float32"))
-        partes.append(silencio(float(escena.get("pausa", guion.get("pausaEscena", 0.45))), hz))
+        partes.append(silencio(pausa, hz))
+        cursor += len(datos) / hz + pausa
     partes.append(silencio(cola, hz))
 
     import numpy as np
@@ -144,7 +173,7 @@ def main() -> None:
     escribir_wav(salida_wav, pista, hz)
     print(f"Pista: {salida_wav} · {len(pista) / hz:.2f}s")
 
-    guardar_json(dir_ep / "palabras.json", {
+    guardar_json(marcas_path, {
         "voz": voz, "rate": rate, "pitch": pitch, "fps": fps,
         "duracion": round(len(pista) / hz, 4), "escenas": marcas,
     })

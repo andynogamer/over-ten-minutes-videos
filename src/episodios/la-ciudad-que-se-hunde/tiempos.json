@@ -1,0 +1,72 @@
+{
+  "slug": "la-ciudad-que-se-hunde",
+  "escenas": [
+    {
+      "id": "frio-01",
+      "tipo": "catedral",
+      "fuente": "Prueba visual",
+      "capitulo": 0,
+      "hasta": 120,
+      "desde": 0
+    },
+    {
+      "id": "corte-01",
+      "tipo": "corte",
+      "fuente": "Esquema exagerado",
+      "capitulo": 0,
+      "hasta": 240,
+      "desde": 120
+    },
+    {
+      "id": "mapa-01",
+      "tipo": "mapa1519",
+      "fuente": "",
+      "capitulo": 0,
+      "hasta": 360,
+      "desde": 240
+    },
+    {
+      "capitulo": 1,
+      "tipo": "titulo",
+      "id": "titulo-01",
+      "hasta": 420,
+      "desde": 360
+    },
+    {
+      "capitulo": 1,
+      "tipo": "capitulo",
+      "id": "cap-01",
+      "hasta": 480,
+      "desde": 420
+    },
+    {
+      "id": "lago-01",
+      "tipo": "lago",
+      "fuente": "Recreación esquemática",
+      "capitulo": 1,
+      "hasta": 660,
+      "desde": 480
+    }
+  ],
+  "alto": 1080,
+  "capitulos": [
+    {
+      "numero": 0,
+      "titulo": "Apertura",
+      "hasta": 420,
+      "desde": 0
+    },
+    {
+      "numero": 1,
+      "titulo": "El lago",
+      "hasta": 660,
+      "desde": 420
+    }
+  ],
+  "fps": 30,
+  "titulo": "La ciudad que se hunde",
+  "frames": 660,
+  "ancho": 1920,
+  "grupos": [],
+  "_nota": "Prueba de formato de 22 s, sin voz. Se reemplaza al generar la narración completa."
+}

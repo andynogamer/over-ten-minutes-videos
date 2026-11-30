@@ -105,10 +105,13 @@ out/                       pruebas y renders (ignorado por Git)
 - [x] Dossier histórico y científico con fuentes.
 - [x] Guion completo de ~15 minutos.
 - [x] Motor 16:9 y escenas de apertura, corte, mapa, título, capítulo y lago.
-- [ ] Prueba visual aprobada (G2).
+- [x] Prueba visual renderizada de 22 s (G2 pendiente de aprobación).
+- [x] Repositorio publicado en GitHub.
 - [ ] Voz definitiva (G4).
 - [ ] Capítulos II–V.
 - [ ] Mezcla, subtítulos y máster (G5).
+
+La composición `LaCiudadQueSeHunde` reproduce la **prueba de formato de 22 s** con el `tiempos.json` versionado. El guion completo está en [`GUION.md`](src/episodios/la-ciudad-que-se-hunde/GUION.md); las escenas de los capítulos II–V se añadirán después de cerrar G1 y G2. El plan de audio completo (12.132 caracteres) está en [`PLAN-AUDIO.md`](src/episodios/la-ciudad-que-se-hunde/PLAN-AUDIO.md).
 
 ## Documentos
 

@@ -24,6 +24,8 @@ api_key.*
 out/voz/
 public/episodios/*/voz/
 public/episodios/*/sfx/generado/
+public/episodios/*/premezcla.wav
+public/episodios/*/musica.wav
 
 # Sistema
 Thumbs.db
