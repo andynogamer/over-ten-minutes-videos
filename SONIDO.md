@@ -21,7 +21,7 @@ Si al escuchar el episodio con audífonos el espectador no siente que los objeto
 
 ## Intro obligatoria: «USA AUDÍFONOS»
 
-Todo episodio y preview empieza con **2 segundos** de «USA AUDÍFONOS» sin voz. Usa uno o dos contactos visibles con posiciones diferenciables. En la prueba de materiales, el roce sigue una tira de papel que atraviesa el plano.
+Cada episodio abre una sola vez con **2 segundos** de «USA AUDÍFONOS» sin voz. Los previews de actos posteriores abren con su primera acción. Para la intro usa uno o dos contactos visibles con posiciones diferenciables. En la prueba de materiales, el roce sigue una tira de papel que atraviesa el plano.
 
 ## Campo estéreo
 

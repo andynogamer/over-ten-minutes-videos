@@ -87,7 +87,7 @@ out/                       pruebas y renders (ignorado por Git)
 
 ## Sonido ASMR y audífonos
 
-La voz de Alberto Rodríguez va a volumen conversacional, seca y al centro. El ASMR viene de grabaciones cercanas de materiales, editadas en los cuadros de contacto y colocadas según la posición del objeto. Todo episodio y preview empieza con **2 segundos de «USA AUDÍFONOS»** y foley estéreo, sin voz.
+La voz de Alberto Rodríguez va a volumen conversacional, seca y al centro. El ASMR viene de grabaciones cercanas de materiales, editadas en los cuadros de contacto y colocadas según la posición del objeto. El episodio abre una sola vez con **2 segundos de «USA AUDÍFONOS»** y foley estéreo, sin voz. Los previews de actos posteriores empiezan en su primera escena.
 
 La [prueba de materiales](pruebas/materiales/README.md) ilustra el flujo con papel, piedra y agua. El diseño de mezcla está en [`SONIDO.md`](SONIDO.md).
 

@@ -82,7 +82,7 @@ La clave se guarda en `elevenlabs.local.ini` (ignorado por Git) o en `.env` como
 
 - **La voz no se susurra.** Alberto Rodríguez habla normal, seca y al frente. Si una toma suena susurrada, se descarta.
 - **El ASMR viene de los efectos:** usa grabaciones cercanas y con licencia para los contactos principales. Edita una toma por acción en el mismo reloj que la imagen. Reserva la síntesis para maquetas y refuerzos puntuales. Consulta [`SONIDO.md`](SONIDO.md).
-- **Intro obligatoria:** todo episodio y todo preview empieza con 2 s de «USA AUDÍFONOS», sin voz, con foley binaural. No se salta en el máster.
+- **Intro obligatoria:** el episodio abre una sola vez con 2 s de «USA AUDÍFONOS», sin voz, con foley binaural. Los previews que empiezan en un acto posterior abren con el primer plano de ese acto.
 - **Cada efecto tiene causa y posición:** marca dónde y cuándo se produce, qué material interviene y cuándo termina. Conserva el ataque y la cola natural que permite el corte. Usa posición estéreo moderada y deja pausas de escucha.
 - **Mezcla:** voz a −16 LUFS integrados y −1,5 dBTP; ASMR 6–10 dB por debajo durante la voz y 0–4 dB por debajo en pausas; música mínima.
 - **Compatibilidad:** se revisa con audífonos (obligatorio) y en altavoz de teléfono (mono). Si en mono desaparece un efecto o la voz, hay cancelación de fase.

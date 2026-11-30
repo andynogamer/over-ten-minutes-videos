@@ -136,11 +136,11 @@ async def tomas(textos, salida):
     return await asyncio.gather(*(tomar(i, texto) for i, texto in enumerate(textos)))
 
 
-def unir_voz(audio, textos, eleven=False):
+def unir_voz(audio, textos, eleven=False, intro_segundos=2):
     """Acorta esperas del sintetizador procurando dejar completas las terminaciones."""
-    partes = [np.zeros(HZ * 2, dtype=np.float32)]
+    cursor = round(HZ * intro_segundos)
+    partes = [np.zeros(cursor, dtype=np.float32)]
     marcas = []
-    cursor = HZ * 2
     pausa_parrafo = .50 if eleven else .56
     umbral_pausa = .85 if eleven else .63
     for indice, ((pcm, palabras), texto) in enumerate(zip(audio, textos)):
@@ -182,10 +182,10 @@ def normaliza(texto):
     return "".join(x for x in letras if x.isalnum())
 
 
-def marcar_cortes(palabras, montaje):
+def marcar_cortes(palabras, montaje, primer_cuadro=2 * FPS):
     claves = [normaliza(p["t"]) for p in palabras]
     inicio = 0
-    cortes = [0, 2 * FPS]
+    cortes = [primer_cuadro]
     for frase, plano, _ in montaje[1:]:
         ancla = [normaliza(t) for t in frase.split()]
         try:
@@ -227,7 +227,7 @@ def main():
     cortes = marcar_cortes(palabras, montaje) + [cuadros]
     escenas = [{"id": "auriculares", "desde": 0, "hasta": 60, "contactos": [18]}]
     foley = [contacto("papel", 18, -.65, .48, -14, 60, salida)]
-    for i, (_, id_plano, efectos) in enumerate(montaje, start=1):
+    for i, (_, id_plano, efectos) in enumerate(montaje):
         desde, hasta = cortes[i:i + 2]
         contactos = []
         for nombre, u, izq, der, nivel in efectos:

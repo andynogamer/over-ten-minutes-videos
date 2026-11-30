@@ -55,4 +55,4 @@ ffmpeg -v error -y -i out/g4-acto1/primer-acto-sonido-v2.mp4 -vf "ass=out/g4-act
 
 ## Presupuesto del acto 2
 
-«La salida del valle» suma 1.606 caracteres en cinco tomas. El costo estimado es de 1.606 créditos con el ajuste aprobado de Alberto. La autorización de este lote sigue pendiente. [Animática y pasos de montaje](acto2/README.md)
+«La salida del valle» suma 1.606 caracteres en cinco tomas. El costo estimado es de 1.606 créditos con el ajuste aprobado de Alberto. El lote fue autorizado y se sintetizaron cinco tomas. La entrega dura 1:56,93 con Alberto y subtítulos integrados. [Acto 2](../../../out/g4-acto2/segundo-acto.mp4) · [Pasos de montaje](acto2/README.md)

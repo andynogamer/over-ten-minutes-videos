@@ -9,8 +9,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
 | **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
-| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4) y [animática del acto 2 · 1:49](../../../out/acto2/segundo-acto.mp4) | Acto 1 cerrado · acto 2 en revisión | 2026-11-29 | «Quedó muy bien»; pidió subtítulos estilo Shorts y continuar tras integrarlos. |
-| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y voz de Alberto del primer acto | Muestra aprobada · acto 1 generado | 2026-11-29 | «Sí, apruebo la muestra y autorizo los 2.452 créditos adicionales». Acto 2 presupuestado en 1.606 caracteres. Pendiente de autorización. |
+| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4) y [acto 2 con Alberto · 1:57](../../../out/g4-acto2/segundo-acto.mp4) | Acto 1 cerrado · acto 2 en revisión | 2026-11-29 | «Quedó muy bien»; pidió subtítulos estilo Shorts y continuar tras integrarlos. |
+| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y voz de Alberto del primer acto | Muestra aprobada · acto 1 generado | 2026-11-29 | «Sí, apruebo la muestra y autorizo los 2.452 créditos adicionales». Acto 2 autorizado y generado en cinco tomas, 1.606 caracteres. |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -38,8 +38,10 @@ La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta 
 ## G3 y G4 · Acto 2
 
 - **2026-11-29** · Se entregó la [animática de «La salida del valle»](../../../out/acto2/segundo-acto.mp4), con voz Edge provisional, subtítulos integrados y foley. [Regeneración y créditos](acto2/README.md).
-- **Plan de Alberto** · Cinco tomas, 1.606 caracteres. Se mantienen el modelo Multilingual v2, la estabilidad 0,43 y el estilo 0,12 de la muestra aprobada. Pendiente de autorización antes de sintetizar.
-- **Pregunta de revisión** · ¿Se aprueban el ritmo, el formato y el lote de voz del acto 2?
+- **2026-11-29** · La persona pidió eliminar la repetición de «USA AUDÍFONOS» en el acto 2 y autorizó el uso de los 1.606 créditos estimados. El aviso queda al inicio del episodio. Cada acto posterior comienza directamente en su primer plano.
+- **Voz de Alberto** · Cinco tomas nuevas, 1.606 caracteres. Se conservaron el modelo Multilingual v2, la estabilidad 0,43 y el estilo 0,12 aprobados.
+- **Entrega** · [Acto 2 con Alberto y subtítulos integrados](../../../out/g4-acto2/segundo-acto.mp4), 1:56,93, con [SRT](../../../out/g4-acto2/segundo-acto.srt). La lluvia en la cuenca abre el acto y los 57 efectos siguen las marcas de la voz.
+- **Pregunta de revisión** · ¿Apruebas el acto 2 con Alberto y su entrada directa para continuar al siguiente?
 
 ## Bitácora
 

@@ -1,6 +1,5 @@
 import {azar, caja, degradado, elipse, forma, linea, mix, paso, texto} from '../../../motor/tinta.mjs';
 import {fibras, imprimir, luzOptica, mano, mascara, mesa, personaje, placa, recorte, regla, tiempo} from '../g2/acabado.mjs';
-import {pintar as pintarIntro} from '../g2/pelicula.mjs';
 import {dibujarSubsuelo} from '../g2/subsuelo.mjs';
 import {bote, dibujarValle} from '../g2/valle.mjs';
 
@@ -329,7 +328,6 @@ function canal(g,f,dur,apoyo,id) {
 
 export function pintar(canvas,frame,tiempos) {
   const e=tiempos.escenas.findLast(e2=>frame>=e2.desde);
-  if(e.id==='auriculares') return pintarIntro(canvas,frame,tiempos);
   const g=canvas.getContext('2d');
   const f=frame-e.desde,dur=e.hasta-e.desde,k=e.contactos[0];
   g.save();g.scale(canvas.width/W,canvas.height/H);

@@ -51,9 +51,6 @@ CONTINUIDAD = {"cuenca", "canoa", "umbral", "canal1900", "tunel", "gravedad", "c
 
 def editar_sonido(e, toma, eventos, salida):
     p = Plano(e, FPS, eventos, salida)
-    if toma == "intro":
-        p.colocar("papel", e["contactos"][0], -.66, -14, "tira de papel", llegada=.49)
-        return
     pan = PAN[toma]
     f = p.apoyos[0]
     if p.id == "dosobras":
@@ -95,15 +92,14 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     _, textos = leer_bloques()[2]
     audio = tomas_eleven(textos, capitulo=2) if args.elevenlabs else asyncio.run(tomas(textos, salida))
-    pista, palabras = unir_voz(audio, textos, eleven=args.elevenlabs)
+    pista, palabras = unir_voz(audio, textos, eleven=args.elevenlabs, intro_segundos=0)
     cuadros = math.ceil(len(pista) / MUESTRAS_POR_CUADRO)
     if cuadros > 240 * FPS:
         raise ValueError("La animática excede el tramo de revisión.")
-    cortes = marcar_cortes(palabras, MONTAJE) + [cuadros]
-    escenas = [{"id":"auriculares", "desde":0, "hasta":60, "contactos":[18]}]
+    cortes = marcar_cortes(palabras, MONTAJE, primer_cuadro=0) + [cuadros]
+    escenas = []
     foley = []
-    editar_sonido(escenas[0], "intro", foley, salida)
-    for i, (_,id,toma) in enumerate(MONTAJE,start=1):
+    for i, (_,id,toma) in enumerate(MONTAJE):
         desde,hasta = cortes[i:i+2]
         proporciones = (.21,.51,.81) if id in {"cuadrilla","subida","cruce"} else (.46,)
         e = {"id":id,"desde":desde,"hasta":hasta,

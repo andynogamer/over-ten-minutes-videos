@@ -17,7 +17,7 @@ Para la voz: antes de gastar créditos, muéstrame el plan de caracteres y créd
 
 Estética: 16:9, 1920 × 1080, 30 fps. Teatro de papel: capas, sombras, texturas, tinta. Personajes medio stickman en 2D, cabeza blanca grande, contorno oscuro, torso corto y extremidades finas. Todo se construye con código; prohibida la difusión. Puedes usar Blender para volumen, pero el personaje sigue siendo dibujo plano. El narrador es único; los personajes actúan con mirada, cuerpo y manos, y sólo sincronizan labios en citas breves.
 
-Sonido ASMR: la voz de Alberto Rodríguez es conversacional, seca y al centro. Elige grabaciones cercanas y con licencia, marca cada contacto en el mismo cuadro que la imagen y coloca el sonido según la posición del objeto. Todo episodio y preview empieza con 2 segundos de «USA AUDÍFONOS» y foley visible, sin voz. Revisa con audífonos y en mono. Sigue SONIDO.md.
+Sonido ASMR: la voz de Alberto Rodríguez es conversacional, seca y al centro. Elige grabaciones cercanas y con licencia, marca cada contacto en el mismo cuadro que la imagen y coloca el sonido según la posición del objeto. Abre el episodio una sola vez con 2 segundos de «USA AUDÍFONOS» y foley visible, sin voz. Empieza cada preview de un acto posterior en el primer plano de ese acto. Revisa con audífonos y en mono. Sigue SONIDO.md.
 
 Ritmo: 150–165 palabras por minuto, con pausas. Prólogo de 60–90 segundos con una imagen concreta y una pregunta. Cinco capítulos con un descubrimiento cada uno y una salida que abra el siguiente. Re-hook en el minuto 7–9. Sin recaps, sin «hola», sin logo de entrada. Cada cifra lleva unidad, periodo y fuente. Cada recreación se rotula como recreación.
 

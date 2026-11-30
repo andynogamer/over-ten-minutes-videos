@@ -22,12 +22,12 @@ from comun import (
 )
 
 
-def codificar(pcm, salida, filtro=None):
+def codificar(pcm, salida, duracion, filtro=None):
     salida.parent.mkdir(parents=True, exist_ok=True)
     filtros = ["-af", filtro] if filtro else []
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-i", str(pcm), *filtros,
-         "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(salida)],
+         "-ar", "48000", "-t", f"{duracion:.9f}", "-c:a", "aac", "-b:a", "192k", str(salida)],
         check=True,
     )
 
@@ -61,7 +61,7 @@ def main():
         if np.max(np.abs(pista)) > 10 ** (-1.5 / 20):
             raise SystemExit("La suma de contactos supera el margen de pico de −1,5 dBFS.")
         escribir_wav_estereo(premezcla, pista, 48000)
-        codificar(premezcla, salida)
+        codificar(premezcla, salida, duracion)
         print(f"Foley: {salida} · {duracion:.2f}s")
         return
 
@@ -126,7 +126,7 @@ def main():
             ("offset", "target_offset"),
         ]
     )
-    codificar(premezcla, salida, objetivo + parametros + ":linear=true")
+    codificar(premezcla, salida, total, objetivo + parametros + ":linear=true")
     print(f"Mezcla: {salida}")
 
 
