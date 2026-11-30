@@ -62,7 +62,8 @@ python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde
 
 ### 2026-11-29
 
-- La persona pidió refinar el formato por la calidad de la animación y de los efectos ASMR. Se entregó una [prueba técnica de 12 s](../../../out/materiales/muestra-materiales.mp4), sin escenas ni voz del piloto. Queda pendiente su opinión sobre si el gesto se entiende y si el roce, el arrastre y la gota se sienten cercanos. La prueba formal de G2 sigue pendiente de G1.
+- La persona pidió refinar el formato por la calidad de la animación y de los efectos ASMR. Se entregó una [prueba técnica de 12 s](../../../out/materiales/muestra-materiales.mp4), sin escenas ni voz del piloto. La persona confirmó que se siente el peso de la piedra y que el ASMR general es el que buscaba. El arrastre quedó demasiado a la izquierda durante el desplazamiento.
+- En la [v2 de la prueba técnica](../../../out/materiales/muestra-materiales-v2.mp4), el arrastre acompaña a la piedra hacia el centro. La prueba formal de G2 sigue pendiente de G1.
 
 - Se cerró G0 con dos dossiers: histórico y científico.
 - Se escribió el guion completo y el desglose de 34 escenas.

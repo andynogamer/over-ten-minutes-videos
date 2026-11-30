@@ -7,7 +7,7 @@
   "foley": [
     {"archivo": "foley/papel.flac", "cuadro": 18, "fin": 60, "paneo": -0.65, "paneo_final": 0.48, "pico_dbfs": -14},
     {"archivo": "foley/papel.flac", "cuadro": 87, "fin": 150, "paneo": -0.58, "paneo_final": 0.55, "pico_dbfs": -11},
-    {"archivo": "foley/piedra.flac", "cuadro": 181, "fin": 237, "paneo": -0.67, "pico_dbfs": -12},
+    {"archivo": "foley/piedra.flac", "cuadro": 181, "fin": 196, "paneo": -0.34, "paneo_final": 0.08, "pico_dbfs": -12},
     {"archivo": "foley/gota.flac", "cuadro": 288, "fin": 360, "paneo": 0.56, "pico_dbfs": -11}
   ]
 }
