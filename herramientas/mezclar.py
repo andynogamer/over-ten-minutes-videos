@@ -65,15 +65,15 @@ def main():
         pico = float(np.max(np.abs(asmr))) or 1.0
         # El ASMR debe sentirse, no sólo existir: se lleva a un nivel de escucha
         # cómodo y luego se mezcla con la voz.
-        asmr *= 0.55 / pico
-        print(f"ASMR: {asmr.shape[0] / sr:.2f}s · pico normalizado 0.55")
+        asmr *= 0.78 / pico
+        print(f"ASMR: {asmr.shape[0] / sr:.2f}s · pico normalizado 0.78")
 
     # Envolvente de voz para que la cama baje sin desaparecer.
     bloque = max(1, round(0.05 * sr))
     rms = np.sqrt(np.convolve(voz ** 2, np.ones(bloque) / bloque, mode="same") + 1e-9)
     activo = suave((rms > 0.010).astype(np.float32), max(1, round(0.30 * sr)))
     activo = np.clip(activo, 0, 1)
-    ganancia_asmr = 0.92 - 0.40 * activo
+    ganancia_asmr = 1.02 - 0.40 * activo
 
     voz_est = np.stack([voz, voz], axis=1).astype(np.float32)
     mezcla = voz_est * 0.95 + asmr * ganancia_asmr[:, None]

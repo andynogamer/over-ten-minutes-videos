@@ -283,21 +283,21 @@ def _colocar(master, x, t, sr, pan=0.0, gain=1.0, reverb_mezcla=0.10):
     master[i:j] += y[:j - i]
 
 
-def intro_audifonos(sr=48000, dur=3.0):
+def intro_audifonos(sr=48000, dur=2.0):
     """Tres segundos de foley binaural para anunciar los audífonos."""
     rng = np.random.default_rng(2026)
     n = _n(dur, sr)
     master = np.zeros((n, 2), dtype=np.float32)
     _colocar(master, room_tone(sr, dur, rng, "catedral") * 0.8, 0, sr, 0, 0.8, 0.05)
-    _colocar(master, cue("madera", sr, rng), 0.08, sr, -0.82, 0.9, 0.08)
-    _colocar(master, cue("madera", sr, rng), 0.38, sr, 0.82, 0.8, 0.08)
-    _colocar(master, cue("papel", sr, rng), 0.62, sr, -0.55, 1.0, 0.06)
-    _colocar(master, cue("papel", sr, rng), 0.98, sr, 0.55, 0.8, 0.06)
-    _colocar(master, cue("gota", sr, rng), 1.28, sr, 0.35, 0.9, 0.12)
-    _colocar(master, cue("tela", sr, rng), 1.62, sr, -0.75, 0.9, 0.08)
-    _colocar(master, cue("campana", sr, rng), 1.92, sr, 0.0, 0.5, 0.18)
-    _colocar(master, cue("madera", sr, rng), 2.34, sr, 0.75, 0.6, 0.08)
-    _colocar(master, cue("piedra", sr, rng), 2.52, sr, 0.0, 0.35, 0.15)
+    _colocar(master, cue("madera", sr, rng), 0.04, sr, -0.82, 0.9, 0.08)
+    _colocar(master, cue("madera", sr, rng), 0.25, sr, 0.82, 0.8, 0.08)
+    _colocar(master, cue("papel", sr, rng), 0.44, sr, -0.55, 1.0, 0.06)
+    _colocar(master, cue("papel", sr, rng), 0.68, sr, 0.55, 0.8, 0.06)
+    _colocar(master, cue("gota", sr, rng), 0.90, sr, 0.35, 0.9, 0.12)
+    _colocar(master, cue("tela", sr, rng), 1.10, sr, -0.75, 0.9, 0.08)
+    _colocar(master, cue("campana", sr, rng), 1.30, sr, 0.0, 0.5, 0.18)
+    _colocar(master, cue("madera", sr, rng), 1.52, sr, 0.75, 0.6, 0.08)
+    _colocar(master, cue("piedra", sr, rng), 1.66, sr, 0.0, 0.35, 0.15)
     master *= np.minimum(1, np.arange(n) / (0.05 * sr))[:, None]
     master *= np.minimum(1, (n - np.arange(n)) / (0.18 * sr))[:, None]
     return master.astype(np.float32)
@@ -360,7 +360,7 @@ def pista_asmr(tiempos: dict, duracion: float, sr: int = 48000):
     rng = np.random.default_rng(1994)
 
     if escenas and escenas[0].get("tipo") == "auriculares":
-        intro = intro_audifonos(sr, min(3.0, total))
+        intro = intro_audifonos(sr, min(2.0, total))
         j = min(n, intro.shape[0])
         master[:j] += intro[:j]
 

@@ -29,7 +29,7 @@ Este plan se calcula sobre el guion completo (`GUION.md`), no sobre la prueba de
 
 ## Estrategia de gasto
 
-1. **Muestra:** prólogo, escena `frio-01` (281 caracteres). **Ya generada:** 18,25 s, 53 palabras. Sirve para escuchar timbre, ritmo y pronunciación de «Catedral Metropolitana», «Nezahualcóyotl» y las cifras.
+1. **Muestra:** prólogo, escena `frio-01` (231 caracteres). **Ya generada:** 16,63 s, 43 palabras. Sirve para escuchar timbre, ritmo y pronunciación de «Catedral Metropolitana», «Nezahualcóyotl» y las cifras.
 2. **Primer lote:** capítulo I completo (1.711 caracteres). Se escucha con el preview visual.
 3. **Lotes siguientes:** un capítulo por vez, después de la revisión G3 de cada uno. No se genera el episodio completo de una vez.
 4. **Caché:** cada texto idéntico se reutiliza; si se corrige una frase, sólo se paga esa escena.

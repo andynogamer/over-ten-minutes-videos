@@ -61,7 +61,7 @@ function guardar(nombre) {
 }
 
 // A · La catedral y la grieta.
-base('catedral', 66);
+base('catedral', 24);
 sombraInferior();
 texto(g, 'LA CIUDAD', 52, 416, 66, '#fff7e6', {
   font: 'Fraunces', weight: '600', align: 'left', outline: '#1d2a27', width: 5,

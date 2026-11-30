@@ -18,8 +18,8 @@
 
 | Tramo | Tiempo | Pregunta | Descubrimiento |
 |---|---|---|---|
-| Intro de audífonos | 0:00–0:03 | Aviso de estéreo | «USA AUDÍFONOS», foley binaural |
-| Prólogo | 0:03–1:30 | | |
+| Intro de audífonos | 0:00–0:02 | Aviso de estéreo | «USA AUDÍFONOS», foley binaural |
+| Prólogo | 0:02–1:30 | | |
 | I. | 1:30–4:00 | | |
 | II. | 4:00–6:45 | | |
 | III. | 6:45–9:45 | | |

@@ -5,7 +5,7 @@
       "id": "auriculares-01",
       "tipo": "auriculares",
       "desde": 0,
-      "hasta": 90,
+      "hasta": 60,
       "capitulo": 0,
       "fuente": "",
       "props": {}
@@ -15,46 +15,46 @@
       "tipo": "catedral",
       "fuente": "Prueba visual",
       "capitulo": 0,
-      "hasta": 210,
-      "desde": 90
+      "hasta": 180,
+      "desde": 60
     },
     {
       "id": "corte-01",
       "tipo": "corte",
       "fuente": "Esquema exagerado",
       "capitulo": 0,
-      "hasta": 330,
-      "desde": 210
+      "hasta": 300,
+      "desde": 180
     },
     {
       "id": "mapa-01",
       "tipo": "mapa1519",
       "fuente": "",
       "capitulo": 0,
-      "hasta": 450,
-      "desde": 330
+      "hasta": 420,
+      "desde": 300
     },
     {
       "capitulo": 1,
       "tipo": "titulo",
       "id": "titulo-01",
-      "hasta": 510,
-      "desde": 450
+      "hasta": 480,
+      "desde": 420
     },
     {
       "capitulo": 1,
       "tipo": "capitulo",
       "id": "cap-01",
-      "hasta": 570,
-      "desde": 510
+      "hasta": 540,
+      "desde": 480
     },
     {
       "id": "lago-01",
       "tipo": "lago",
       "fuente": "Recreación esquemática",
       "capitulo": 1,
-      "hasta": 750,
-      "desde": 570
+      "hasta": 720,
+      "desde": 540
     }
   ],
   "alto": 1080,
@@ -63,18 +63,18 @@
       "numero": 0,
       "titulo": "Apertura",
       "desde": 0,
-      "hasta": 510
+      "hasta": 480
     },
     {
       "numero": 1,
       "titulo": "El lago",
-      "desde": 510,
-      "hasta": 750
+      "desde": 480,
+      "hasta": 720
     }
   ],
   "fps": 30,
   "titulo": "La ciudad que se hunde",
-  "frames": 750,
+  "frames": 720,
   "ancho": 1920,
   "grupos": [],
   "_nota": "Prueba de formato de 25 s (incluye recomendación de audífonos), sin voz. Se reemplaza al generar la narración completa."

@@ -27,8 +27,8 @@ La estética continúa el taller de Shorts: personajes medio stickman, tinta, pa
 
 | Tramo | Tiempo | Función | Lo que no puede faltar |
 |---|---|---|---|
-| **Intro de audífonos** | 0:00–0:03 | Aviso y demostración de estéreo | «USA AUDÍFONOS», foley binaural, sin voz |
-| **Prólogo** | 0:03–1:30 | Una imagen concreta, una tensión y la promesa | Un detalle sorprendente, la pregunta central, el título cumplido |
+| **Intro de audífonos** | 0:00–0:02 | Aviso y demostración de estéreo | «USA AUDÍFONOS», foley binaural, sin voz |
+| **Prólogo** | 0:02–1:30 | Una imagen concreta, una tensión y la promesa | Un detalle sorprendente, la pregunta central, el título cumplido |
 | **Capítulo I** | 1:30–4:00 | El origen o el sistema | La primera revelación; el espectador entiende cómo funciona |
 | **Capítulo II** | 4:00–6:30 | La decisión que lo cambió | Un personaje, una fecha, una consecuencia |
 | **Capítulo III** | 6:30–9:30 | El giro: el costo oculto | La cifra o el mecanismo que nadie ve; re-hook a mitad |
@@ -113,7 +113,7 @@ Un capítulo no empieza con «Capítulo 2». La tarjeta de capítulo dura 2–3 
 
 La voz **no se susurra**. Alberto Rodríguez habla normal, al frente y con claridad. El ASMR viene de los efectos: foley de contacto, texturas cercanas, paneo binaural y un campo estéreo que se disfruta con audífonos. La biblia completa está en [`SONIDO.md`](SONIDO.md).
 
-- **Intro obligatoria:** 2,5–3 segundos de «USA AUDÍFONOS» con foley binaural (madera izquierda/derecha, papel, gota, campana). Sin voz. Es el primer sonido del episodio y del preview.
+- **Intro obligatoria:** 2 segundos de «USA AUDÍFONOS» con foley binaural (madera izquierda/derecha, papel, gota, campana). Sin voz. Es el primer sonido del episodio y del preview.
 - **Voz:** una sola, normal, seca, al centro. Nunca se procesa como susurro ni se le añade aire artificial. −16 LUFS integrados, −1,5 dBTP.
 - **Efectos:** close-mic, con cuerpo y posición. Cada efecto tiene una causa visible y un lugar en el encuadre. Son los que producen el ASMR.
 - **Estéreo:** paneo binaural con diferencia de tiempo e intensidad; sala decorrelacionada; ensanchado mid/side. La voz queda al centro; los efectos rodean. Compatible con mono.

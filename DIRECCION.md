@@ -64,7 +64,7 @@ Si no puedes decir qué cambia, la escena no existe.
 ## 6. Sonido ASMR y silencio
 
 - **La voz no se susurra.** La voz manda, normal y al centro. El ASMR no se actúa con la voz: se construye con los efectos.
-- **Intro de audífonos:** 2,5–3 s de foley binaural y el rótulo «USA AUDÍFONOS». Es la primera escena y no se salta.
+- **Intro de audífonos:** 2 s de foley binaural y el rótulo «USA AUDÍFONOS». Es la primera escena y no se salta.
 - **El ambiente nace del lugar:** agua, piedra, papel, madera, tela, metal, tierra. Cada efecto tiene una causa visible y una posición en el encuadre.
 - **Contacto, no corte:** si una mano toca la tapa, el sonido está en el cuadro del contacto. Si un objeto entra por la izquierda, se oye por la izquierda.
 - **Estéreo con intención:** paneo binaural, sala decorrelacionada, movimiento lateral. La voz queda al centro; los efectos rodean.

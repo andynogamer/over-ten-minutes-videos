@@ -12,7 +12,7 @@ Si al escuchar el episodio con audífonos el espectador no siente que los objeto
 
 ## Intro obligatoria: «USA AUDÍFONOS»
 
-Todo episodio y todo preview empieza con **2,5–3 segundos** de:
+Todo episodio y todo preview empieza con **2 segundos** de:
 
 1. Fondo de sala muy bajo.
 2. Dos golpes de madera, uno en cada oído.

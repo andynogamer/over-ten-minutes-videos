@@ -18,8 +18,8 @@
 
 | Tramo | Tiempo | Pregunta | Descubrimiento |
 |---|---|---|---|
-| Intro | 0:00–0:03 | ¿Cómo se escucha? | El episodio está mezclado en estéreo; usa audífonos. |
-| Prólogo | 0:03–1:30 | ¿Por qué se hunde? | No es el peso: es el agua que falta. |
+| Intro | 0:00–0:02 | ¿Cómo se escucha? | El episodio está mezclado en estéreo; usa audífonos. |
+| Prólogo | 0:02–1:30 | ¿Por qué se hunde? | No es el peso: es el agua que falta. |
 | I. El lago | 1:30–4:00 | ¿Cómo vivía la ciudad con el agua? | La ciudad no estaba junto al lago: estaba hecha de lago. |
 | II. La guerra | 4:00–6:45 | ¿Por qué lo secaron? | La decisión de secar el lago tomó tres siglos y medio. |
 | III. El suelo | 6:45–9:45 | ¿Qué hay debajo? | El lago no desapareció: se metió debajo; la arcilla se comprime y no vuelve. |
@@ -33,17 +33,17 @@
 
 > Lectura continua para el narrador. Las acotaciones entre corchetes son imagen, no voz.
 
-### Intro de audífonos (0:00–0:03)
+### Intro de audífonos (0:00–0:02)
 
 [Escena `auriculares`. Sin voz. Auriculares de papel, rótulo «USA AUDÍFONOS», onda de dos canales. Foley binaural: madera a la izquierda, madera a la derecha, papel que viaja, gota, campana y un golpe grave de piedra.]
 
 Sin narración. El sonido presenta el campo estéreo antes de que empiece la historia.
 
-### Prólogo — La grieta (0:03–1:30)
+### Prólogo — La grieta (0:02–1:30)
 
 [Plaza del Zócalo, amanecer de papel. La catedral ocupa el centro. Una mujer con bolsa de mercado mira la fachada. En el suelo, una grieta delgada, con dos testigos de latón. La cámara se acerca lentamente.]
 
-La Catedral Metropolitana de la Ciudad de México se está inclinando. No es una metáfora: los instrumentos miden cómo la fachada baja, despacio, año tras año. Y no baja por su peso. Baja porque debajo ya no está el agua que la sostenía.
+La Catedral Metropolitana de la Ciudad de México se está inclinando. No es una metáfora: los expertos miden cómo la fachada baja, despacio, año tras año. Y no baja por su peso. Baja porque debajo ya no está el agua que la sostenía.
 
 [La cámara baja al suelo. La grieta crece. Corte a un corte del subsuelo: ciudad, arcilla, acuífero. El nivel freático desciende.]
 

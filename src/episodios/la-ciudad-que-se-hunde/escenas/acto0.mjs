@@ -53,7 +53,7 @@ function tejado(g, x, y, w, h, color, borde, r = 0.5) {
   }
 }
 
-function catedralFachada(g, x, base, s = 1, hund = 0, grieta = 0, t = 0) {
+export function catedralFachada(g, x, base, s = 1, hund = 0, grieta = 0, t = 0) {
   g.save();
   g.translate(x, base + hund);
   g.rotate(-0.012 - grieta * 0.009);

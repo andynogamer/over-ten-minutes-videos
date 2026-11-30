@@ -20,7 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--episodio", required=True)
     parser.add_argument("--escena", default="frio-01")
-    parser.add_argument("--intro", type=float, default=3.0)
+    parser.add_argument("--intro", type=float, default=2.0)
     parser.add_argument("--cola", type=float, default=2.5)
     args = parser.parse_args()
 
