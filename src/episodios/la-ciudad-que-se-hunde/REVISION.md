@@ -9,8 +9,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
 | **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
-| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4), [acto 2 · 1:57](../../../out/g4-acto2/segundo-acto.mp4) y [acto 3 · 2:35](../../../out/g4-acto3/tercer-acto.mp4) | Actos 1 y 2 cerrados · acto 3 en revisión | 2026-11-29 | «Ya vi el segundo acto, quedó bien. Adelante con el tercero». |
-| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [mezcla del acto 3](../../../out/g4-acto3/mezcla.m4a) | Alberto generado hasta el acto 3 | 2026-11-29 | Para el acto 3 pidió aplicar directamente la voz de Alberto. |
+| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4), [acto 2 · 1:57](../../../out/g4-acto2/segundo-acto.mp4), [acto 3 · 2:35](../../../out/g4-acto3/tercer-acto.mp4) y [acto 4 · 2:13](../../../out/g4-acto4/cuarto-acto.mp4) | Actos 1–3 cerrados · acto 4 en revisión | 2026-11-30 | «Ya vi el tercer acto, quedó bien. Adelante con el cuarto». |
+| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [mezcla del acto 4](../../../out/g4-acto4/mezcla.m4a) | Alberto generado hasta el acto 4 | 2026-11-30 | «Ya te autorizo los créditos para la voz de Alberto». |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -49,6 +49,15 @@ La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta 
 - **Voz y mezcla** · Alberto en cinco tomas nuevas, 2.221 caracteres, con los ajustes aprobados. La persona autorizó producir la voz directamente. [Mezcla estéreo](../../../out/g4-acto3/mezcla.m4a) a −16,0 LUFS y −2,7 dBTP.
 - **Material de revisión** · [Video](../../../out/g4-acto3/tercer-acto.mp4), [subtítulos SRT](../../../out/g4-acto3/tercer-acto.srt) y [comandos de regeneración](acto3/README.md).
 - **Preguntas de revisión** · ¿Se entiende por qué las dos capas bajan a distintas alturas? ¿Se sienten la compresión y la deformación de la tubería durante la narración?
+- **Respuesta · 2026-11-30** · Aprobó el tercer acto y pidió que el cuarto siga corrido con los mismos subtítulos y el ASMR en los efectos.
+
+## G3 y G4 · Acto 4
+
+- **2026-11-30 · v1** · [«Una ciudad que se tuerce»](../../../out/g4-acto4/cuarto-acto.mp4), 2:13,47. La entrada retoma la tubería y enlaza con la Catedral. Se montaron 28 planos con líneas de referencia entre la cimentación, el viaducto y el colector.
+- **Voz y mezcla** · Alberto en cinco tomas nuevas, 2.009 caracteres autorizados. Las 81 marcas de foley incluyen el retiro de suelo, los apoyos de medición, el paso del tren, el agua retenida y el roce de la puerta. Mezcla a −16,0 LUFS integrados y −3,1 dBTP, con suma en mono verificada. [Mezcla estéreo](../../../out/g4-acto4/mezcla.m4a)
+- **Material de revisión** · [Video](../../../out/g4-acto4/cuarto-acto.mp4), [subtítulos SRT](../../../out/g4-acto4/cuarto-acto.srt) y [regeneración y fuentes](acto4/README.md).
+- **Preguntas de revisión** · ¿Se distingue cómo se corrige una inclinación y cómo se mide si vuelve? ¿El tren, el colector y la puerta se oyen en el momento esperado?
+- **Siguiente entrega** · Acto 5, «Qué se puede cambiar», después de la revisión del acto 4.
 
 ## Bitácora
 

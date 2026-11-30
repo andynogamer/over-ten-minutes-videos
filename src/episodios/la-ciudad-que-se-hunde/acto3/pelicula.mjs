@@ -226,7 +226,7 @@ function muestras(g,f,dur,k,id) {
   texto(g,'Maqueta esquemática',883,432,14,'#4a3a2a',{font:'Archivo',align:'right'});
 }
 
-function calleCortada(g,f,dur,k,segundo,id) {
+export function calleCortada(g,f,dur,k,segundo,id) {
   mesa(g);
   const muestraTubo=id==='tuberia', obra=id==='obra';
   const u=id==='pavimento'?0:id==='grieta'?paso(k-13,segundo+22,f):1;

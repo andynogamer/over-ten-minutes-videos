@@ -21,7 +21,7 @@ function fachadaLateral(g, x, y, ancho, alto, variante) {
 const coloresPiso = ['#c7af8d', '#d0b99b', '#bba58c', '#d6bda0', '#ac9d8b', '#bea887'];
 const puntoPiso = (col, nivel) => [467 + (col - 8) * (21 + nivel * .34), 346 + nivel];
 
-function catedral(g, x, y) {
+export function catedral(g, x, y) {
   g.save();
   g.translate(x,y);
   const corte='#625041', cal='#e4c59c', sillar='#bd9c77', sombra='#947456';
