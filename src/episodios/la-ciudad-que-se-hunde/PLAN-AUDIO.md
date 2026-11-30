@@ -35,3 +35,13 @@ node herramientas/render.mjs --timeline out/g4-acto1/tiempos.json --pelicula src
 ```
 
 Revisión del acto 1 en un solo [MP4](../../../out/g4-acto1/primer-acto.mp4), con [SRT separado](../../../out/g4-acto1/primer-acto.srt). Duración 3:17,63. El siguiente acto espera la respuesta de la persona.
+
+## Regenerar la segunda mezcla con la voz y la imagen existentes
+
+\`\`\`powershell
+python herramientas/editar_foley_acto1.py
+python herramientas/mezclar.py --episodio la-ciudad-que-se-hunde --timeline out/g4-acto1/tiempos-sonido-v2.json --narracion out/g4-acto1/narracion.wav --salida out/g4-acto1/mezcla-sonido-v2.m4a
+ffmpeg -v error -y -i out/g4-acto1/primer-acto.mp4 -i out/g4-acto1/mezcla-sonido-v2.m4a -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart out/g4-acto1/primer-acto-sonido-v2.mp4
+\`\`\`
+
+[Diseño de efectos y grabaciones](g2/FOLEY.md) · [Primer acto, mezcla v2](../../../out/g4-acto1/primer-acto-sonido-v2.mp4)

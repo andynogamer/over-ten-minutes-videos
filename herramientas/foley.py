@@ -8,10 +8,11 @@ import numpy as np
 from asmr import paneo_binaural
 
 
-def pista_foley(tiempos, directorio, duracion, sr):
+def pista_foley(tiempos, directorio, duracion, sr, actividad_voz=None):
     fps = tiempos["fps"]
     pista = np.zeros((round(duracion * sr), 2), dtype=np.float32)
     grabaciones = {}
+    reduccion = tiempos.get("mezcla_foley", {})
     for evento in tiempos["foley"]:
         cuadro = evento["cuadro"]
         fin = evento.get("fin", tiempos["frames"])
@@ -33,7 +34,10 @@ def pista_foley(tiempos, directorio, duracion, sr):
         limite = min(len(pista), round(fin * sr / fps))
         if inicio >= limite:
             continue
-        fuente = grabaciones[archivo][:limite - inicio]
+        offset = round(evento.get("offset_s", 0) * sr)
+        if offset < 0:
+            raise ValueError(f"Inicio de toma negativo: {evento}")
+        fuente = grabaciones[archivo][offset:offset + limite - inicio]
         if len(fuente) == 0:
             raise ValueError(f"Grabación vacía: {archivo}")
         directo = paneo_binaural(fuente, paneo, sr)
@@ -42,10 +46,25 @@ def pista_foley(tiempos, directorio, duracion, sr):
             progreso = np.linspace(0, 1, len(fuente), dtype=np.float32)[:, None]
             directo += (llegada - directo) * progreso
 
-        cola = min(len(directo), round(0.018 * sr))
-        directo[-cola:] *= np.linspace(1, 0, cola, dtype=np.float32)[:, None]
+        for nombre, defecto, direccion in (("entrada_s", 0, 1), ("salida_s", .018, -1)):
+            duracion_fade = evento.get(nombre, defecto)
+            if duracion_fade < 0:
+                raise ValueError(f"Fade negativo: {evento}")
+            n = min(len(directo), round(duracion_fade * sr))
+            if n:
+                rampa = np.linspace(0, 1, n, dtype=np.float32)[:, None]
+                if direccion == 1:
+                    directo[:n] *= rampa
+                else:
+                    directo[-n:] *= rampa[::-1]
         pico = np.max(np.abs(directo))
         if pico == 0:
             raise ValueError(f"Grabación silenciosa: {archivo}")
-        pista[inicio:inicio + len(directo)] += directo * (10 ** (nivel / 20) / pico)
+        directo *= 10 ** (nivel / 20) / pico
+        fin_efectivo = inicio + len(directo)
+        if actividad_voz is not None:
+            capa = evento.get("capa", "contacto")
+            factor = reduccion.get(capa, .78)
+            directo *= 1 - (1 - factor) * actividad_voz[inicio:fin_efectivo, None]
+        pista[inicio:fin_efectivo] += directo
     return pista

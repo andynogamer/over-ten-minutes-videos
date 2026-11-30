@@ -72,11 +72,22 @@ def main():
     total = len(voz) / sr
     print(f"Narración: {total:.2f}s · {sr} Hz")
 
+    # Envolvente de voz para que la cama baje sin desaparecer.
+    bloque = max(1, round(0.05 * sr))
+    rms = np.sqrt(uniform_filter1d(voz ** 2, bloque, mode="constant") + 1e-9)
+    activo = uniform_filter1d((rms > 0.010).astype(np.float32),
+                              max(1, round(0.30 * sr)), mode="constant")
+    activo = np.clip(activo, 0, 1)
+    ganancia_asmr = 1.02 - 0.40 * activo
+
     n = len(voz)
+    mezcla_por_capas = "mezcla_foley" in tiempos
     if args.sin_asmr:
         asmr = np.zeros((n, 2), dtype=np.float32)
     elif "foley" in tiempos:
-        asmr = pista_foley(tiempos, tiempos_path.parent, total, sr)
+        asmr = pista_foley(tiempos, tiempos_path.parent, total, sr, activo if mezcla_por_capas else None)
+        if mezcla_por_capas:
+            ganancia_asmr.fill(1.0)
     else:
         print("Diseñando ASMR: foley, texturas y paneo binaural…")
         asmr = pista_asmr(tiempos, total, sr)
@@ -90,21 +101,13 @@ def main():
         asmr *= 0.78 / pico
         print(f"ASMR: {asmr.shape[0] / sr:.2f}s · pico normalizado 0.78")
 
-    # Envolvente de voz para que la cama baje sin desaparecer.
-    bloque = max(1, round(0.05 * sr))
-    rms = np.sqrt(uniform_filter1d(voz ** 2, bloque, mode="constant") + 1e-9)
-    activo = uniform_filter1d((rms > 0.010).astype(np.float32),
-                              max(1, round(0.30 * sr)), mode="constant")
-    activo = np.clip(activo, 0, 1)
-    ganancia_asmr = 1.02 - 0.40 * activo
-
     voz_est = np.stack([voz, voz], axis=1).astype(np.float32)
     mezcla = voz_est * 0.95 + asmr * ganancia_asmr[:, None]
     pico = float(np.max(np.abs(mezcla))) or 1.0
     if pico > 0.98:
         mezcla *= 0.98 / pico
-    print(f"Premezcla: {total:.2f}s · pico {pico:.3f} · "
-          f"ASMR {ganancia_asmr.min():.2f}–{ganancia_asmr.max():.2f}")
+    detalle_duck = "nivel por capa" if mezcla_por_capas else f"{ganancia_asmr.min():.2f}–{ganancia_asmr.max():.2f}"
+    print(f"Premezcla: {total:.2f}s · pico {pico:.3f} · ASMR {detalle_duck}")
 
     escribir_wav_estereo(premezcla, mezcla, sr)
 
