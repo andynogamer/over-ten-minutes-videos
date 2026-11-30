@@ -7,29 +7,25 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | Puerta | Entregable | Estado | Fecha | Respuesta |
 |---|---|---|---|---|
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
-| **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Abierta** | 2026-11-29 | La persona pidió mejorar la redacción para el público de México. Aprobación del texto pendiente. |
-| **G2 · Formato** | Prueba revisada de 30–60 s y animática del primer acto | Pendiente de G1 | 2026-11-29 | La persona pidió mejorar la animación y el ASMR de efectos del borrador. |
-| **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G1 | — | — |
+| **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
+| **G2 · Formato** | [Prueba visual](../../../out/g2/prueba-visual.mp4) de 53 s y [animática](../../../out/g2/primer-acto.mp4) de 3:37 · G2 v1 | **Abierta** | 2026-11-29 | Pendiente de revisión. |
+| **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G2 | — | — |
 | **G4 · Voz** | Plan de caracteres, muestra, capítulos | Muestra generada | 2026-11-29 | 231 caracteres; pendiente de escucha |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
 
-1. ¿Apruebas el guion v3 para pasar a G2?
-2. Si quieres un ajuste, ¿en qué tramo?
+La persona aprobó explícitamente la v3 el 29 de noviembre de 2026 y pidió comenzar ambas piezas de G2, con voz normal y ASMR en los efectos.
 
-## G2 · Preguntas para la prueba visual
+## G2 · Formato v1
 
-**Referencia del borrador:** `out/prueba-formato.mp4` · 24 s · 1920 × 1080 · sin voz.
+- [Prueba visual de 53 s](../../../out/g2/prueba-visual.mp4) · Intro, plaza, losa y subsuelo.
+- [Animática de 3:37](../../../out/g2/primer-acto.mp4) · «La grieta» y «La ciudad entre canales».
+- [Comandos de regeneración y licencias del foley](g2/README.md). Voz provisional Edge en español de México. Los subtítulos van en archivos SRT separados.
 
-**Composición de Remotion:** `LaCiudadQueSeHunde` · 720 cuadros.  
-**Timeline versionado:** `src/episodios/la-ciudad-que-se-hunde/tiempos.json` (prueba; se reemplaza al generar la narración completa).
-
-1. ¿La estética de papel funciona en 16:9?
-2. ¿La catedral y el corte del subsuelo se leen a tamaño de móvil?
-3. ¿El mapa de 1519 se entiende sin explicación?
-4. ¿El ritmo de la apertura es demasiado lento o demasiado rápido?
-5. ¿Se aprueba extender este acabado a los capítulos?
+1. ¿Se entiende el desnivel cuando pasa el zapato y se lee la diferencia entre el pozo y la arcilla?
+2. ¿La voz se siente conversacional y se oyen de cerca la suela, la regla y el remo?
+3. ¿Apruebas el formato y el ritmo del primer acto para pasar al preview del primer capítulo?
 
 ## G4 · Plan de audio
 

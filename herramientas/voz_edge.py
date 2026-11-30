@@ -25,7 +25,7 @@ except ImportError:  # pragma: no cover
 
 
 async def sintetizar(texto: str, voz: str, rate: str, pitch: str, mp3: Path) -> list[dict]:
-    comunicador = edge_tts.Communicate(texto, voz, rate=rate, pitch=pitch)
+    comunicador = edge_tts.Communicate(texto, voz, rate=rate, pitch=pitch, boundary="WordBoundary")
     palabras: list[dict] = []
     mp3.parent.mkdir(parents=True, exist_ok=True)
     with mp3.open("wb") as salida:
