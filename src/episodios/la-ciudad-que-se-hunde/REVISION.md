@@ -9,8 +9,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
 | **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
-| **G3 · Capítulo** | Preview del primer acto con voz de Alberto | Tras aprobación de la muestra G4 | 2026-11-29 | Revisión de un MP4 por acto. |
-| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [muestra de Alberto](../../../out/g4-acto1/muestra/muestra-alberto.m4a) | **Abierta** | 2026-11-29 | 298 caracteres sintetizados. Pendiente de aprobación del tono, ritmo y lote restante. |
+| **G3 · Capítulo** | [Primer acto con Alberto · 3:18](../../../out/g4-acto1/primer-acto.mp4) | **Abierta** | 2026-11-29 | Pendiente de revisión del acto. |
+| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y voz de Alberto del primer acto | Muestra aprobada · acto 1 generado | 2026-11-29 | «Sí, apruebo la muestra y autorizo los 2.452 créditos adicionales». Próximo lote sujeto a confirmación. |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -30,7 +30,9 @@ La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta 
 ## G4 · Voz del primer acto
 
 - **2026-11-29** · Se presentó el [plan de la voz](PLAN-AUDIO.md). La indicación de usar ElevenLabs se aplicó a una toma de apertura, de 298 caracteres. La [muestra mezclada](../../../out/g4-acto1/muestra/muestra-alberto.m4a) usa voz normal y foley por cuadro.
-- **Pregunta de revisión** · ¿Se aprueban la intención de la apertura, el nivel de la voz y el lote de 2.452 caracteres adicionales estimados para completar el primer acto?
+- **2026-11-29** · La persona aprobó la muestra y autorizó el lote adicional. ElevenLabs sintetizó 2.452 caracteres en seis tomas. La apertura de 298 caracteres se reutilizó de caché.
+- **Entrega del acto 1** · [MP4 de 3:17,63](../../../out/g4-acto1/primer-acto.mp4) y [SRT](../../../out/g4-acto1/primer-acto.srt). La voz conserva el ajuste aprobado. Se sincronizaron los 43 planos y 22 efectos con las marcas del audio definitivo. Mezcla a −16,0 LUFS integrados y −2,6 dBTP.
+- **Pregunta para G3** · ¿Apruebas el acto 1 o hay algún pasaje donde quieras ajustar la lectura, la sincronía o el nivel de los efectos? El acto 2 espera esa respuesta.
 
 ## Bitácora
 

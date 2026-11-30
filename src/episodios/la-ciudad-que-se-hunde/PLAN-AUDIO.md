@@ -15,7 +15,7 @@ Guion v3 aprobado. Voz de Alberto Rodríguez con `eleven_multilingual_v2`, idiom
 - Guion completo · **10.073 caracteres** en 26 tomas.
 - Primer acto · **2.750 caracteres** en 7 tomas.
 - Muestra de la apertura, `v3-t01-p01` · **298 caracteres** ya sintetizados. La [muestra mezclada](../../../out/g4-acto1/muestra/muestra-alberto.m4a) dura 22,93 s con la intro. Mide −16,0 LUFS y −4,4 dBTP.
-- Primer acto después de aprobar la muestra · **2.452 caracteres adicionales** si se conservan los ajustes y se reutiliza la toma de caché. Los créditos se estiman a razón de uno por carácter y se liquidan según la cuenta. [Precios de ElevenLabs](https://elevenlabs.io/pricing?price.section=automatic_dubbing)
+- Primer acto generado · **2.452 caracteres nuevos** en seis tomas, con los 298 de la muestra reutilizados de caché. Los créditos se estiman a razón de uno por carácter y se liquidan según la cuenta. [Precios de ElevenLabs](https://elevenlabs.io/pricing?price.section=automatic_dubbing)
 
 ## Comandos
 
@@ -34,4 +34,4 @@ python herramientas/mezclar.py --episodio la-ciudad-que-se-hunde --timeline out/
 node herramientas/render.mjs --timeline out/g4-acto1/tiempos.json --pelicula src/episodios/la-ciudad-que-se-hunde/g2/pelicula.mjs --audio out/g4-acto1/mezcla.m4a --salida out/g4-acto1/primer-acto.mp4 --limpio
 ```
 
-La revisión del acto se hace en un solo MP4 con SRT separado. El siguiente acto espera la respuesta de la persona.
+Revisión del acto 1 en un solo [MP4](../../../out/g4-acto1/primer-acto.mp4), con [SRT separado](../../../out/g4-acto1/primer-acto.srt). Duración 3:17,63. El siguiente acto espera la respuesta de la persona.
