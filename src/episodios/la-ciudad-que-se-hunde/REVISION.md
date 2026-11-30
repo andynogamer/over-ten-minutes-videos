@@ -9,8 +9,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
 | **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
-| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4) y [acto 2 con Alberto · 1:57](../../../out/g4-acto2/segundo-acto.mp4) | Acto 1 cerrado · acto 2 en revisión | 2026-11-29 | «Quedó muy bien»; pidió subtítulos estilo Shorts y continuar tras integrarlos. |
-| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y voz de Alberto del primer acto | Muestra aprobada · acto 1 generado | 2026-11-29 | «Sí, apruebo la muestra y autorizo los 2.452 créditos adicionales». Acto 2 autorizado y generado en cinco tomas, 1.606 caracteres. |
+| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4), [acto 2 · 1:57](../../../out/g4-acto2/segundo-acto.mp4) y [acto 3 · 2:35](../../../out/g4-acto3/tercer-acto.mp4) | Actos 1 y 2 cerrados · acto 3 en revisión | 2026-11-29 | «Ya vi el segundo acto, quedó bien. Adelante con el tercero». |
+| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [mezcla del acto 3](../../../out/g4-acto3/mezcla.m4a) | Alberto generado hasta el acto 3 | 2026-11-29 | Para el acto 3 pidió aplicar directamente la voz de Alberto. |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -41,7 +41,14 @@ La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta 
 - **2026-11-29** · La persona pidió eliminar la repetición de «USA AUDÍFONOS» en el acto 2 y autorizó el uso de los 1.606 créditos estimados. El aviso queda al inicio del episodio. Cada acto posterior comienza directamente en su primer plano.
 - **Voz de Alberto** · Cinco tomas nuevas, 1.606 caracteres. Se conservaron el modelo Multilingual v2, la estabilidad 0,43 y el estilo 0,12 aprobados.
 - **Entrega** · [Acto 2 con Alberto y subtítulos integrados](../../../out/g4-acto2/segundo-acto.mp4), 1:56,93, con [SRT](../../../out/g4-acto2/segundo-acto.srt). La lluvia en la cuenca abre el acto y los 57 efectos siguen las marcas de la voz.
-- **Pregunta de revisión** · ¿Apruebas el acto 2 con Alberto y su entrada directa para continuar al siguiente?
+- **Respuesta de revisión** · «Ya vi el segundo acto, quedó bien». Solicitó mantener la continuidad, los subtítulos y el ASMR de efectos en el tercer acto.
+
+## G3 y G4 · Acto 3
+
+- **2026-11-29 · v1** · [«Lo que cede»](../../../out/g4-acto3/tercer-acto.mp4), 2:34,93. El corte del subsuelo continúa desde el cierre del acto anterior. El montaje integra 30 planos, subtítulos de lectura estilo Shorts y 66 marcas de foley, desde la caseta hasta la junta de la tubería.
+- **Voz y mezcla** · Alberto en cinco tomas nuevas, 2.221 caracteres, con los ajustes aprobados. La persona autorizó producir la voz directamente. [Mezcla estéreo](../../../out/g4-acto3/mezcla.m4a) a −16,0 LUFS y −2,7 dBTP.
+- **Material de revisión** · [Video](../../../out/g4-acto3/tercer-acto.mp4), [subtítulos SRT](../../../out/g4-acto3/tercer-acto.srt) y [comandos de regeneración](acto3/README.md).
+- **Preguntas de revisión** · ¿Se entiende por qué las dos capas bajan a distintas alturas? ¿Se sienten la compresión y la deformación de la tubería durante la narración?
 
 ## Bitácora
 

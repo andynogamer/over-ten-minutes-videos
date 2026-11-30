@@ -56,3 +56,7 @@ ffmpeg -v error -y -i out/g4-acto1/primer-acto-sonido-v2.mp4 -vf "ass=out/g4-act
 ## Presupuesto del acto 2
 
 «La salida del valle» suma 1.606 caracteres en cinco tomas. El costo estimado es de 1.606 créditos con el ajuste aprobado de Alberto. El lote fue autorizado y se sintetizaron cinco tomas. La entrega dura 1:56,93 con Alberto y subtítulos integrados. [Acto 2](../../../out/g4-acto2/segundo-acto.mp4) · [Pasos de montaje](acto2/README.md)
+
+## Voz del acto 3
+
+«Lo que cede» se sintetizó con Alberto en cinco tomas de 376, 313, 520, 440 y 572 caracteres. El plan previo calculó 2.221 caracteres para el lote autorizado. En la primera parte, el fraseo acompaña la separación entre la presión del agua y la carga entre partículas. Las pausas entre tomas dejan respirar el cambio de material. El cierre conserva una entrega sobria al pasar de la medición a la grieta y la tubería. [Mezcla](../../../out/g4-acto3/mezcla.m4a) · [Pasos de montaje](acto3/README.md)
