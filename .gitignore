@@ -1,0 +1,30 @@
+node_modules/
+out/
+output/
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Credenciales y configuración local
+*.ini
+*.ini.*
+!*.example.ini
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+credentials.*
+api_key.*
+*.key
+*.pem
+
+# Intermedios de voz. La mezcla final y los tiempos sí se versionan.
+out/voz/
+public/episodios/*/voz/
+public/episodios/*/sfx/generado/
+
+# Sistema
+Thumbs.db
+.DS_Store

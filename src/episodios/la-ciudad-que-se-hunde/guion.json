@@ -1,0 +1,73 @@
+{
+  "titulo": "La ciudad que se hunde",
+  "slug": "la-ciudad-que-se-hunde",
+  "serie": "Bajo la superficie",
+  "temporada": "Temporada 01",
+  "fps": 30,
+  "ancho": 1920,
+  "alto": 1080,
+  "voz": {
+    "motor": "edge",
+    "nombre": "es-MX-JorgeNeural",
+    "rate": "-8%",
+    "pitch": "-2Hz"
+  },
+  "escenas": [
+    {
+      "id": "frio-01",
+      "tipo": "catedral",
+      "voz": "En el centro de la Ciudad de México hay una catedral que lleva cuatro siglos inclinándose. No es que el edificio sea demasiado pesado. Es que debajo ya no está el agua que lo sostenía. En algunas zonas de la ciudad, el suelo baja hasta treinta centímetros al año. Y no baja parejo.",
+      "pausa": 0.55,
+      "capitulo": 0,
+      "fuente": "Fuente: estudios de subsidencia del Valle de México (UNAM, 2024)."
+    },
+    {
+      "id": "corte-01",
+      "tipo": "corte",
+      "voz": "Para entender por qué, hay que ver lo que hay debajo. La ciudad está construida sobre el lecho de un lago. Una capa de arcilla blanda, empapada, que durante siglos sostuvo una isla. Cuando extraemos agua del acuífero, esa arcilla se comprime. Como una esponja que se aprieta. Y ya no vuelve a su lugar. El suelo se hunde. Las tuberías se rompen. El drenaje pierde pendiente. Y el agua que debería quedarse, se va.",
+      "pausa": 0.6,
+      "capitulo": 0,
+      "fuente": "Esquema exagerado: las capas y el hundimiento no están a escala."
+    },
+    {
+      "id": "mapa-01",
+      "tipo": "mapa1519",
+      "voz": "Hace quinientos años, aquí había cinco lagos. Tenochtitlan era una isla en medio de ellos. La ciudad vivía con el agua: canales, chinampas, calzadas. Después llegaron los españoles y decidieron secarla. Durante cinco siglos, hemos seguido secándola. Esta es la historia de cómo una ciudad decidió vivir sin el agua que la hacía posible.",
+      "pausa": 0.8,
+      "capitulo": 0,
+      "fuente": "Mapa esquemático basado en el sistema lacustre del Valle de México."
+    },
+    {
+      "id": "titulo-01",
+      "tipo": "titulo",
+      "silencio": 3.8,
+      "capitulo": 1
+    },
+    {
+      "id": "cap-01",
+      "tipo": "capitulo",
+      "silencio": 3.2,
+      "capitulo": 1
+    },
+    {
+      "id": "lago-01",
+      "tipo": "lago",
+      "voz": "Este es el Valle de México antes de la conquista. Al norte, Xaltocan y Zumpango. Al este, Texcoco. Al sur, Xochimilco y Chalco. Cinco lagos conectados. La ciudad estaba en el más pequeño, rodeada de agua. Para los mexicas, el lago era el centro del mundo. Para los españoles, era un obstáculo.",
+      "pausa": 0.7,
+      "capitulo": 1,
+      "fuente": "Recreación esquemática del paisaje lacustre, 1519."
+    }
+  ],
+  "capitulos": [
+    {
+      "numero": 0,
+      "titulo": "Apertura",
+      "desdeEscena": "frio-01"
+    },
+    {
+      "numero": 1,
+      "titulo": "El lago",
+      "desdeEscena": "cap-01"
+    }
+  ]
+}

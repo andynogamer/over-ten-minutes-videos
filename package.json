@@ -1,0 +1,30 @@
+{
+  "name": "over-ten-minutes-videos",
+  "version": "1.0.0",
+  "description": "Bajo la superficie: documentales animados de 10 a 20 minutos para YouTube, dibujados con código.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "estudio": "remotion studio src/episodios/la-ciudad-que-se-hunde/indice.jsx",
+    "render": "node herramientas/render.mjs --episodio la-ciudad-que-se-hunde",
+    "render:prueba": "node herramientas/render.mjs --episodio la-ciudad-que-se-hunde --desde 0 --hasta 2999 --escala 0.5 --salida out/prueba.mp4",
+    "fotograma": "node herramientas/render.mjs --episodio la-ciudad-que-se-hunde --cuadro 0 --salida out/fotograma.png",
+    "voz": "python herramientas/voz_edge.py --episodio la-ciudad-que-se-hunde --solo-plan",
+    "voz:edge": "python herramientas/voz_edge.py --episodio la-ciudad-que-se-hunde --confirmar",
+    "voz:final": "python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde",
+    "voz:final:generar": "python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --capitulo 0 --confirmar",
+    "voz:estado": "python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --estado",
+    "mezcla": "python herramientas/mezclar.py --episodio la-ciudad-que-se-hunde",
+    "tiempos": "python herramientas/construir_tiempos.py --episodio la-ciudad-que-se-hunde",
+    "subtitulos": "python herramientas/subtitulos.py --episodio la-ciudad-que-se-hunde",
+    "capitulos": "python herramientas/capitulos.py --episodio la-ciudad-que-se-hunde",
+    "miniaturas": "node herramientas/miniaturas.mjs --episodio la-ciudad-que-se-hunde"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@remotion/cli": "4.0.545",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.545"
+  }
+}
