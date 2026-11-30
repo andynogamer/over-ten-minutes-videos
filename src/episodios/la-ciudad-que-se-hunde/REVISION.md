@@ -9,8 +9,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
 | **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Cerrada** | 2026-11-29 | «Me parece que ya se ve bien». La persona pidió revisar un solo video por acto. |
-| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4), [acto 2 · 1:57](../../../out/g4-acto2/segundo-acto.mp4), [acto 3 · 2:35](../../../out/g4-acto3/tercer-acto.mp4) y [acto 4 · 2:13](../../../out/g4-acto4/cuarto-acto.mp4) | Actos 1–3 cerrados · acto 4 en revisión | 2026-11-30 | «Ya vi el tercer acto, quedó bien. Adelante con el cuarto». |
-| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [mezcla del acto 4](../../../out/g4-acto4/mezcla.m4a) | Alberto generado hasta el acto 4 | 2026-11-30 | «Ya te autorizo los créditos para la voz de Alberto». |
+| **G3 · Capítulo** | [Acto 1 · 3:18](../../../out/g4-acto1/primer-acto-subtitulado.mp4), [acto 2 · 1:57](../../../out/g4-acto2/segundo-acto.mp4), [acto 3 · 2:35](../../../out/g4-acto3/tercer-acto.mp4), [acto 4 · 2:13](../../../out/g4-acto4/cuarto-acto.mp4) y [acto 5 · 2:04](../../../out/g4-acto5/quinto-acto.mp4) | Actos 1–4 cerrados · acto 5 en revisión | 2026-11-30 | «Ya vi el cuarto acto, quedó bien. Adelante con el quinto y último». |
+| **G4 · Voz** | [Plan](PLAN-AUDIO.md) y [mezcla del acto 5](../../../out/g4-acto5/mezcla.m4a) | Alberto generado para los cinco actos | 2026-11-30 | «Te autorizo los créditos para la voz de Alberto». |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -57,7 +57,14 @@ La persona dio el visto bueno visual y pidió usar ElevenLabs. A partir de esta 
 - **Voz y mezcla** · Alberto en cinco tomas nuevas, 2.009 caracteres autorizados. Las 81 marcas de foley incluyen el retiro de suelo, los apoyos de medición, el paso del tren, el agua retenida y el roce de la puerta. Mezcla a −16,0 LUFS integrados y −3,1 dBTP, con suma en mono verificada. [Mezcla estéreo](../../../out/g4-acto4/mezcla.m4a)
 - **Material de revisión** · [Video](../../../out/g4-acto4/cuarto-acto.mp4), [subtítulos SRT](../../../out/g4-acto4/cuarto-acto.srt) y [regeneración y fuentes](acto4/README.md).
 - **Preguntas de revisión** · ¿Se distingue cómo se corrige una inclinación y cómo se mide si vuelve? ¿El tren, el colector y la puerta se oyen en el momento esperado?
-- **Siguiente entrega** · Acto 5, «Qué se puede cambiar», después de la revisión del acto 4.
+- **Respuesta · 2026-11-30** · Aprobó el acto 4 y pidió producir el quinto con continuidad, los mismos subtítulos y ASMR en los efectos.
+
+## G3 y G4 · Acto 5
+
+- **2026-11-30 · v1** · [«Qué se puede cambiar»](../../../out/g4-acto5/quinto-acto.mp4), 2:03,73. La entrada retoma el sistema de abasto del acto 4. Se regresa a la junta de la plaza y se revela el contorno de Texcoco antes de la pantalla final de 20 segundos.
+- **Voz y mezcla** · Alberto en cuatro tomas nuevas, 1.487 caracteres autorizados. Los 70 efectos acompañan el agua, la válvula, las herramientas de reparación, la suela que cruza la junta y el ambiente del lago. Mezcla a −16,0 LUFS y −2,4 dBTP, con suma en mono verificada. [Mezcla estéreo](../../../out/g4-acto5/mezcla.m4a)
+- **Material de revisión** · [Video](../../../out/g4-acto5/quinto-acto.mp4), [subtítulos SRT](../../../out/g4-acto5/quinto-acto.srt) y [regeneración y fuentes](acto5/README.md).
+- **Preguntas de revisión** · ¿Se entiende la relación entre reparar fugas y reducir el bombeo? ¿Funciona el regreso a la plaza y el paso del sonido de la suela al del lago?
 
 ## Bitácora
 

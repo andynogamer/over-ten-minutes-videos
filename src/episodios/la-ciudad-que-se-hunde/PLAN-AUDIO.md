@@ -64,3 +64,7 @@ ffmpeg -v error -y -i out/g4-acto1/primer-acto-sonido-v2.mp4 -vf "ass=out/g4-act
 ## Voz del acto 4
 
 «Una ciudad que se tuerce» se sintetizó con los mismos ajustes de Alberto. El lote autorizado suma 2.009 caracteres en cinco tomas de 449, 266, 488, 404 y 402 caracteres. La primera toma entra sobre la tubería del acto anterior y el fraseo sigue la acción de retirar, medir y comparar. El cierre pasa del roce de una puerta al abasto de las viviendas. [Mezcla](../../../out/g4-acto4/mezcla.m4a) · [Pasos de montaje](acto4/README.md)
+
+## Voz del acto 5
+
+«Qué se puede cambiar» se sintetizó en cuatro tomas de 369, 333, 439 y 346 caracteres, para un total autorizado de 1.487. La voz conserva los ajustes de Alberto. El cierre deja tres segundos para que aparezca el lago y una pantalla final de veinte segundos con oleaje. [Mezcla](../../../out/g4-acto5/mezcla.m4a) · [Pasos de montaje](acto5/README.md)
