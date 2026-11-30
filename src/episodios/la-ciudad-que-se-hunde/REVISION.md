@@ -8,7 +8,7 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 |---|---|---|---|---|
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | [Guion v3](GUION.md) de 13:30 estimados y [fuentes](FUENTES.md) | **Cerrada** | 2026-11-29 | «Sí, ya apruebo el guion» |
-| **G2 · Formato** | [Prueba visual](../../../out/g2/prueba-visual.mp4) de 53 s y [animática](../../../out/g2/primer-acto.mp4) de 3:37 · G2 v1 | **Abierta** | 2026-11-29 | Pendiente de revisión. |
+| **G2 · Formato** | [Prueba visual](../../../out/g2-v2/prueba-visual.mp4) de 43 s y [animática](../../../out/g2-v2/primer-acto.mp4) de 3:01 · G2 v2 | **Abierta** | 2026-11-29 | La persona pidió rehacer la v1 por detalle, estilo, ritmo y tono. La v2 está en revisión. |
 | **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G2 | — | — |
 | **G4 · Voz** | Plan de caracteres, muestra, capítulos | Muestra generada | 2026-11-29 | 231 caracteres; pendiente de escucha |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
@@ -17,15 +17,17 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 
 La persona aprobó explícitamente la v3 el 29 de noviembre de 2026 y pidió comenzar ambas piezas de G2, con voz normal y ASMR en los efectos.
 
-## G2 · Formato v1
+## G2 · Formato v2
 
-- [Prueba visual de 53 s](../../../out/g2/prueba-visual.mp4) · Intro, plaza, losa y subsuelo.
-- [Animática de 3:37](../../../out/g2/primer-acto.mp4) · «La grieta» y «La ciudad entre canales».
-- [Comandos de regeneración y licencias del foley](g2/README.md). Voz provisional Edge en español de México. Los subtítulos van en archivos SRT separados.
+La persona pidió rehacer el primer acto con el detalle y la actuación del taller de Shorts, más acción dentro de las tomas y mayor cuidado del fraseo. Compartió el canal Sentido Cognitivo para identificar referencias publicadas. La v1 queda como antecedente del montaje.
 
-1. ¿Se entiende el desnivel cuando pasa el zapato y se lee la diferencia entre el pozo y la arcilla?
-2. ¿La voz se siente conversacional y se oyen de cerca la suela, la regla y el remo?
-3. ¿Apruebas el formato y el ritmo del primer acto para pasar al preview del primer capítulo?
+- [Prueba visual de 43 s](../../../out/g2-v2/prueba-visual.mp4) · Plaza, paso, regla, caseta y modelo del subsuelo.
+- [Animática de 3:01](../../../out/g2-v2/primer-acto.mp4) · Narración completa de «La grieta» y «La ciudad entre canales», a partir del guion v3 aprobado.
+- [Comandos de regeneración, referencias y licencias del foley](g2/README.md). Ambas piezas tienen voz Edge provisional en español de México y SRT separado.
+
+1. ¿La plaza, los personajes y los insertos recuperan el acabado del canal?
+2. ¿Se sienten naturales el tono y las pausas de la voz, y las acciones se alcanzan a leer?
+3. ¿Apruebas esta versión del formato para pasar al preview del primer capítulo?
 
 ## G4 · Plan de audio
 
