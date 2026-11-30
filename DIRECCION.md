@@ -61,13 +61,17 @@ Si no puedes decir qué cambia, la escena no existe.
 - La cifra se queda el tiempo de leerla. Mientras tanto, una acción del fondo prepara el siguiente dato.
 - No se animan números sólo porque se puede; se animan cuando el cambio es la idea.
 
-## 6. Sonido y silencio
+## 6. Sonido ASMR y silencio
 
-- La voz manda. La música baja cuando hay una frase que debe entenderse.
-- El ambiente nace del lugar: agua, piedra, papel, metro, viento, mercado.
-- Los efectos se colocan en el contacto, no en el corte. Si una mano toca la tapa, el sonido está en el cuadro del contacto.
+- **La voz no se susurra.** La voz manda, normal y al centro. El ASMR no se actúa con la voz: se construye con los efectos.
+- **Intro de audífonos:** 2,5–3 s de foley binaural y el rótulo «USA AUDÍFONOS». Es la primera escena y no se salta.
+- **El ambiente nace del lugar:** agua, piedra, papel, madera, tela, metal, tierra. Cada efecto tiene una causa visible y una posición en el encuadre.
+- **Contacto, no corte:** si una mano toca la tapa, el sonido está en el cuadro del contacto. Si un objeto entra por la izquierda, se oye por la izquierda.
+- **Estéreo con intención:** paneo binaural, sala decorrelacionada, movimiento lateral. La voz queda al centro; los efectos rodean.
+- **Mezcla:** la cama baja cuando habla el narrador; en las pausas, los efectos se acercan. Nada de música que tape el foley.
+- **Revisión:** con audífonos (obligatorio) y en mono. Si la voz suena susurrada, si todo está al centro o si en mono desaparece algo, se corrige.
 - El silencio se usa para mirar una consecuencia. No se llena todo el tiempo.
-- La mezcla se revisa en mono y en altavoz de teléfono.
+- La biblia completa está en [`SONIDO.md`](SONIDO.md).
 
 ## 7. Revisión de un capítulo (G3)
 

@@ -14,6 +14,12 @@
   },
   "escenas": [
     {
+      "id": "auriculares-01",
+      "tipo": "auriculares",
+      "silencio": 3.0,
+      "capitulo": 0
+    },
+    {
       "id": "frio-01",
       "tipo": "catedral",
       "voz": "En el centro de la Ciudad de México hay una catedral que lleva cuatro siglos inclinándose. No es que el edificio sea demasiado pesado. Es que debajo ya no está el agua que lo sostenía. En algunas zonas de la ciudad, el suelo baja hasta treinta centímetros al año. Y no baja parejo.",
@@ -62,7 +68,7 @@
     {
       "numero": 0,
       "titulo": "Apertura",
-      "desdeEscena": "frio-01"
+      "desdeEscena": "auriculares-01"
     },
     {
       "numero": 1,

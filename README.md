@@ -10,6 +10,7 @@ Requiere Node.js 24, npm, Python 3.10+ y FFmpeg en el PATH.
 
 ```powershell
 npm install
+python -m pip install -r requirements.txt
 npm run estudio
 ```
 
@@ -83,6 +84,25 @@ public/episodios/<slug>/   narración y mezcla final
 out/                       pruebas y renders (ignorado por Git)
 ```
 
+## Sonido ASMR y audífonos
+
+La voz de Alberto Rodríguez va **normal**, nunca susurrada. El ASMR viene de los efectos: foley close-mic, texturas de papel, piedra, agua, madera y tela, paneo binaural y sala decorrelacionada. Todo episodio y todo preview empieza con **2,5–3 segundos de «USA AUDÍFONOS»** y una secuencia binaural, sin voz.
+
+La biblia de sonido está en [`SONIDO.md`](SONIDO.md). El motor está en `herramientas/asmr.py`; la mezcla en `herramientas/mezclar.py`.
+
+```powershell
+npm run muestra     # genera timeline y narración de una escena ya sintetizada
+npm run mezcla      # mezcla la narración completa con ASMR
+```
+
+La muestra de voz del prólogo ya está generada: 281 caracteres, 18,25 s, voz de Alberto Rodríguez. Para escucharla con el diseño ASMR:
+
+```powershell
+python herramientas/muestra.py --episodio la-ciudad-que-se-hunde
+python herramientas/mezclar.py --episodio la-ciudad-que-se-hunde --timeline out/tiempos-muestra.json --narracion out/narracion-muestra.wav --salida out/muestra-asmr.m4a
+node herramientas/render.mjs --episodio la-ciudad-que-se-hunde --timeline out/tiempos-muestra.json --audio out/muestra-asmr.m4a --salida out/muestra-asmr.mp4 --limpio
+```
+
 ## Comandos
 
 | Comando | Qué hace |
@@ -95,7 +115,8 @@ out/                       pruebas y renders (ignorado por Git)
 | `npm run voz:edge` | Genera voz provisional (requiere confirmación) |
 | `npm run voz:final` | Plan de voz definitiva y créditos |
 | `npm run voz:estado` | Qué escenas ya tienen voz |
-| `npm run mezcla` | Mezcla narración, música y efectos |
+| `npm run mezcla` | Mezcla narración, ASMR y efectos |
+| `npm run muestra` | Genera la muestra de una escena con intro de audífonos |
 | `npm run subtitulos` | Genera SRT |
 | `npm run capitulos` | Genera capítulos para YouTube |
 | `npm run miniaturas` | Genera dos miniaturas 16:9 |
@@ -105,13 +126,16 @@ out/                       pruebas y renders (ignorado por Git)
 - [x] Dossier histórico y científico con fuentes.
 - [x] Guion completo de ~15 minutos.
 - [x] Motor 16:9 y escenas de apertura, corte, mapa, título, capítulo y lago.
-- [x] Prueba visual renderizada de 22 s (G2 pendiente de aprobación).
+- [x] Prueba visual de 25 s con intro de audífonos; G2 aprobada.
+- [x] Muestra de voz de Alberto Rodríguez (281 caracteres, 18,25 s).
+- [x] Diseño ASMR: foley binaural, sala decorrelacionada y mezcla estéreo.
 - [x] Repositorio publicado en GitHub.
-- [ ] Voz definitiva (G4).
+- [ ] Guion aprobado (G1).
 - [ ] Capítulos II–V.
+- [ ] Voz definitiva por capítulos (G4).
 - [ ] Mezcla, subtítulos y máster (G5).
 
-La composición `LaCiudadQueSeHunde` reproduce la **prueba de formato de 22 s** con el `tiempos.json` versionado. El guion completo está en [`GUION.md`](src/episodios/la-ciudad-que-se-hunde/GUION.md); las escenas de los capítulos II–V se añadirán después de cerrar G1 y G2. El plan de audio completo (12.132 caracteres) está en [`PLAN-AUDIO.md`](src/episodios/la-ciudad-que-se-hunde/PLAN-AUDIO.md).
+La composición `LaCiudadQueSeHunde` reproduce la **prueba de formato de 25 s** con el `tiempos.json` versionado. La muestra con voz y ASMR está en `out/muestra-asmr.mp4`. El guion completo está en [`GUION.md`](src/episodios/la-ciudad-que-se-hunde/GUION.md); las escenas de los capítulos II–V se añadirán después de cerrar G1. El plan de audio completo (12.132 caracteres) está en [`PLAN-AUDIO.md`](src/episodios/la-ciudad-que-se-hunde/PLAN-AUDIO.md).
 
 ## Documentos
 
@@ -119,6 +143,7 @@ La composición `LaCiudadQueSeHunde` reproduce la **prueba de formato de 22 s** 
 - [`AGENTS.md`](AGENTS.md) · reglas de producción, puertas y rigor.
 - [`GUION.md`](GUION.md) · método para escribir un largo.
 - [`DIRECCION.md`](DIRECCION.md) · gramática visual y revisión.
+- [`SONIDO.md`](SONIDO.md) · biblia ASMR: foley, binaural, intro de audífonos y mezcla.
 - [`TEMAS.md`](TEMAS.md) · criterios para elegir temas y lista de candidatos.
 - [`PROMPT-MAESTRO.md`](PROMPT-MAESTRO.md) · encargo para un chat nuevo.
 

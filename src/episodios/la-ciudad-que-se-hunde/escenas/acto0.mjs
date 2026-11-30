@@ -7,7 +7,7 @@ import {actor} from '../../../motor/reparto.mjs';
 import {mapaValle} from '../../../motor/mapa2.mjs';
 import {corte as corteValle} from '../../../motor/corte.mjs';
 import {etiqueta, lineaTemblor, papelRecortado, pliegue, trama} from '../../../motor/papel.mjs';
-import {kicker, pie, rotulo, tarjetaCapitulo, tarjetaTitulo} from '../../../motor/tipografia.mjs';
+import {kicker, parrafoAmplio, pie, rotulo, tarjetaCapitulo, tarjetaTitulo, titulo as tituloTexto} from '../../../motor/tipografia.mjs';
 
 function nube(g, x, y, s, color = '#fff4d9aa') {
   local(g, x, y, s, 0, () => {
@@ -433,6 +433,103 @@ function chinampa(g, x, y, w, h) {
     const px = x + 8 + i * (w - 16) / 8, py = y + 4;
     linea(g, [[px, py], [px + (i % 2 ? 5 : -4), py - 17 - (i % 3) * 4]], '#4f6744', 1.1);
     forma(g, `M${px + 1} ${py - 12} q7 -3 9 5 q-6 2 -9 -5Z`, '#9ab36a');
+  }
+}
+
+export function auriculares(g, t, e, m) {
+  const u = m.u;
+  const entrada = paso(0, 0.12, u);
+  const salida = 1 - paso(0.86, 1, u);
+  const a = Math.min(entrada, salida);
+  caja(g, 0, 0, 960, 540, 0, C.teal);
+  // Textura de papel y líneas de fondo.
+  g.save();
+  g.globalAlpha = 0.12;
+  for (let i = 0; i < 22; i++) {
+    const y = 30 + i * 22;
+    linea(g, [[0, y], [960, y + 2]], C.papelClaro, 0.6);
+  }
+  g.restore();
+  g.save();
+  g.globalAlpha = a;
+  // Auriculares de papel.
+  const hx = 262, hy = 278, s = 1.05;
+  g.save();
+  g.translate(hx, hy);
+  g.scale(s, s);
+  g.lineCap = 'round';
+  // Banda.
+  g.beginPath();
+  g.arc(0, 0, 104, Math.PI * 1.08, Math.PI * 1.92);
+  g.strokeStyle = '#e8bf7c';
+  g.lineWidth = 14;
+  g.stroke();
+  g.beginPath();
+  g.arc(0, 0, 104, Math.PI * 1.08, Math.PI * 1.92);
+  g.strokeStyle = '#7a5b3b';
+  g.lineWidth = 2.2;
+  g.stroke();
+  // Diadema interior.
+  g.beginPath();
+  g.arc(0, 0, 92, Math.PI * 1.12, Math.PI * 1.88);
+  g.strokeStyle = '#c48a3f';
+  g.lineWidth = 2;
+  g.stroke();
+  // Copas.
+  for (const lado of [-1, 1]) {
+    const cx = lado * 96;
+    caja(g, cx - 24, -54, 48, 104, 14, '#d9c39b', '#4f3b2c', 2.2);
+    caja(g, cx - 16, -44, 32, 84, 11, '#a97b5d', '#4f3b2c', 1.2);
+    caja(g, cx - 9, -32, 18, 60, 8, '#5f4637', '#3b2c22', 0.9);
+    // Almohadilla.
+    for (let k = 0; k < 4; k++) {
+      elipse(g, cx - 12 + k * 8, 0, 4, 30, '#7d5a44');
+    }
+    texto(g, lado < 0 ? 'L' : 'R', cx, 74, 10, '#e8bf7c', {
+      font: 'Archivo', weight: 'bold', align: 'center',
+    });
+  }
+  // Cable.
+  g.beginPath();
+  g.moveTo(120, 40);
+  g.bezierCurveTo(150, 120, 120, 170, 160, 196);
+  g.strokeStyle = '#4f3b2c';
+  g.lineWidth = 2.4;
+  g.stroke();
+  g.restore();
+
+  // Texto.
+  kicker(g, 'ANTES DE EMPEZAR', 458, 172, {size: 10, color: C.ocreClaro, tracking: 3.4});
+  tituloTexto(g, 'USA', 456, 248, 58, {color: C.marfil, weight: '600'});
+  tituloTexto(g, 'AUDÍFONOS', 456, 310, 58, {color: C.ocreClaro, weight: '600'});
+  linea(g, [[458, 334], [458 + 250 * paso(0.12, 0.45, u), 334]], C.ocre, 1.4);
+  parrafoAmplio(g,
+    'Este episodio está mezclado en estéreo. Los efectos de sonido están a los lados: algunos pasan por el oído izquierdo y otros por el derecho.',
+    458, 372, 380, 16.5, {color: C.papelClaro, interlinea: 1.45, alpha: 0.86});
+  texto(g, 'BAJO LA SUPERFICIE · TEMPORADA 01', 458, 430, 8.6, C.aguaClaro, {
+    font: 'Archivo', weight: 'bold', align: 'left',
+  });
+
+  // Onda de dos canales, abajo.
+  g.save();
+  g.globalAlpha = a * 0.9;
+  for (const [canal, y] of [['IZQUIERDA', 478], ['DERECHA', 506]]) {
+    texto(g, canal, 72, y + 2, 7, C.aguaClaro, {font: 'Archivo', weight: 'bold', align: 'left'});
+    for (let i = 0; i < 46; i++) {
+      const x = 150 + i * 12;
+      const fase = canal === 'IZQUIERDA' ? i * 0.55 : i * 0.55 + 1.7;
+      const h = 2 + Math.abs(Math.sin(t * 2.2 + fase)) * (canal === 'IZQUIERDA' ? 12 : 10);
+      linea(g, [[x, y - h], [x, y + h]], canal === 'IZQUIERDA' ? C.ocreClaro : C.aguaClaro, 2);
+    }
+  }
+  g.restore();
+  g.restore();
+  // Entrada y salida.
+  if (a < 1) {
+    g.save();
+    g.globalAlpha = 1 - a;
+    caja(g, 0, 0, 960, 540, 0, C.teal);
+    g.restore();
   }
 }
 

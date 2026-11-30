@@ -15,6 +15,8 @@ La Ciudad de México está construida sobre el lecho de un lago. Durante quinien
 
 En este primer expediente de **Bajo la superficie** seguimos el rastro del lago enterrado: la ciudad-isla, la guerra contra el agua, la arcilla que se comprime, la catedral que se inclina, el metro que se deforma y las decisiones que todavía se pueden tomar. Con fuentes, mapas y recreaciones dibujadas con código.
 
+**Usa audífonos:** el episodio está mezclado en estéreo y el diseño sonoro ASMR (papel, piedra, agua, madera) está colocado a los lados. La voz de Alberto Rodríguez se mantiene normal; el ASMR viene de los efectos.
+
 **Capítulos**
 - 0:00 Prólogo: la grieta
 - 1:30 El lago

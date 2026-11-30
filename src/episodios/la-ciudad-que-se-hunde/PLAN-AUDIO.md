@@ -29,7 +29,7 @@ Este plan se calcula sobre el guion completo (`GUION.md`), no sobre la prueba de
 
 ## Estrategia de gasto
 
-1. **Muestra:** prólogo, escena `frio-01` (281 caracteres). Sirve para escuchar timbre, ritmo y pronunciación de «Catedral Metropolitana», «Nezahualcóyotl» y las cifras.
+1. **Muestra:** prólogo, escena `frio-01` (281 caracteres). **Ya generada:** 18,25 s, 53 palabras. Sirve para escuchar timbre, ritmo y pronunciación de «Catedral Metropolitana», «Nezahualcóyotl» y las cifras.
 2. **Primer lote:** capítulo I completo (1.711 caracteres). Se escucha con el preview visual.
 3. **Lotes siguientes:** un capítulo por vez, después de la revisión G3 de cada uno. No se genera el episodio completo de una vez.
 4. **Caché:** cada texto idéntico se reutiliza; si se corrige una frase, sólo se paga esa escena.
@@ -37,10 +37,10 @@ Este plan se calcula sobre el guion completo (`GUION.md`), no sobre la prueba de
 
 ## Antes de generar
 
-- [ ] G1 aprobado (guion).
-- [ ] G2 aprobado (prueba visual).
-- [ ] Clave nueva en `elevenlabs.local.ini` o `.env`.
-- [ ] Plan mostrado y confirmado por la persona.
+- [ ] G1 aprobado (guion). → **Pendiente**; la muestra se generó por autorización expresa.
+- [x] G2 aprobado (prueba visual). → **Aprobada**.
+- [x] Clave nueva en `elevenlabs.local.ini` o `.env`.
+- [x] Plan mostrado y confirmado por la persona.
 - [ ] Muestra escuchada y aprobada.
 
 ## Comandos

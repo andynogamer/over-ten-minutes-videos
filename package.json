@@ -15,6 +15,7 @@
     "voz:final:generar": "python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --capitulo 0 --confirmar",
     "voz:estado": "python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde --estado",
     "mezcla": "python herramientas/mezclar.py --episodio la-ciudad-que-se-hunde",
+    "muestra": "python herramientas/muestra.py --episodio la-ciudad-que-se-hunde",
     "tiempos": "python herramientas/construir_tiempos.py --episodio la-ciudad-que-se-hunde",
     "subtitulos": "python herramientas/subtitulos.py --episodio la-ciudad-que-se-hunde",
     "capitulos": "python herramientas/capitulos.py --episodio la-ciudad-que-se-hunde",

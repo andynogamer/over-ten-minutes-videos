@@ -75,13 +75,16 @@ La clave se guarda en `elevenlabs.local.ini` (ignorado por Git) o en `.env` como
 - **Subtítulos:** no se quema el texto completo. Se entrega `subtitulos.srt` para YouTube. Sólo se queman citas breves, términos o traducciones cuando aportan.
 - **Accesibilidad:** contraste alto, cuerpo mínimo equivalente a 24 px en 1080p, nada de destellos, todo legible a 720p.
 
-## 6. Sonido
+## 6. Sonido: ASMR de efectos, voz normal
 
-- Narración limpia a −16 LUFS integrados; música 6–10 dB por debajo de la voz; efectos en −18 a −24 dB.
-- La música tiene tres estados: **misterio**, **humano** y **resolución**. Baja o desaparece en las frases que deben entenderse.
-- El silencio es una herramienta: se usa para que el espectador mire una consecuencia, no para rellenar.
-- Los efectos nacen de la acción: agua, papel, piedra, metal, metro, lápiz. No hay librería genérica sin licencia.
-- La mezcla se revisa en mono y en altavoz de teléfono, no sólo en audífonos.
+- **La voz no se susurra.** Alberto Rodríguez habla normal, seca y al frente. Si una toma suena susurrada, se descarta.
+- **El ASMR viene de los efectos:** foley de contacto, texturas close-mic, paneo binaural y sala decorrelacionada. La biblia está en [`SONIDO.md`](SONIDO.md).
+- **Intro obligatoria:** todo episodio y todo preview empieza con 2,5–3 s de «USA AUDÍFONOS», sin voz, con foley binaural. No se salta en el máster.
+- **Cada efecto tiene causa y posición:** si la imagen no muestra el objeto, el sonido no está; si está, se coloca a un lado con intención.
+- **Mezcla:** voz a −16 LUFS integrados y −1,5 dBTP; ASMR 6–10 dB por debajo durante la voz y 0–4 dB por debajo en pausas; música mínima.
+- **Compatibilidad:** se revisa con audífonos (obligatorio) y en altavoz de teléfono (mono). Si en mono desaparece un efecto o la voz, hay cancelación de fase.
+- **Cansancio:** si a los 5 minutos el oído se cansa, se bajan agudos, se reduce la compresión o se espacian los efectos.
+- El silencio es una herramienta: se usa para mirar una consecuencia, no para rellenar.
 
 ## 7. Publicación
 

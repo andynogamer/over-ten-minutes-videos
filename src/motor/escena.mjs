@@ -4,7 +4,7 @@ import {fondoPapel, vineta} from './papel.mjs';
 import {clamp, caja, linea, texto} from './tinta.mjs';
 import {chipCapitulo, parrafoAmplio} from './tipografia.mjs';
 
-const TIPOS_SIN_CHIP = new Set(['titulo', 'capitulo', 'cierre']);
+const TIPOS_SIN_CHIP = new Set(['auriculares', 'titulo', 'capitulo', 'cierre']);
 
 function escenaEn(tiempos, frame) {
   const escenas = tiempos.escenas ?? [];

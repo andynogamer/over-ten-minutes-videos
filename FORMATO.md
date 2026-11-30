@@ -27,7 +27,8 @@ La estética continúa el taller de Shorts: personajes medio stickman, tinta, pa
 
 | Tramo | Tiempo | Función | Lo que no puede faltar |
 |---|---|---|---|
-| **Prólogo** | 0:00–1:30 | Una imagen concreta, una tensión y la promesa | Un detalle sorprendente, la pregunta central, el título cumplido |
+| **Intro de audífonos** | 0:00–0:03 | Aviso y demostración de estéreo | «USA AUDÍFONOS», foley binaural, sin voz |
+| **Prólogo** | 0:03–1:30 | Una imagen concreta, una tensión y la promesa | Un detalle sorprendente, la pregunta central, el título cumplido |
 | **Capítulo I** | 1:30–4:00 | El origen o el sistema | La primera revelación; el espectador entiende cómo funciona |
 | **Capítulo II** | 4:00–6:30 | La decisión que lo cambió | Un personaje, una fecha, una consecuencia |
 | **Capítulo III** | 6:30–9:30 | El giro: el costo oculto | La cifra o el mecanismo que nadie ve; re-hook a mitad |
@@ -108,13 +109,18 @@ Un capítulo no empieza con «Capítulo 2». La tarjeta de capítulo dura 2–3 
 - Se queman sólo citas breves, términos técnicos o traducciones.
 - El texto quemado va en la parte inferior, con contraste, sin tapar ojos, manos o cifras.
 
-## 9. Sonido
+## 9. Sonido: ASMR de efectos, voz normal
 
-- **Voz:** una sola, de principio a fin. Para la serie, Alberto Rodríguez (ID `l1zE9xgNpUTaQCZzpNJa`, modelo `eleven_multilingual_v2`, estabilidad 0,5) o la voz que se apruebe para la temporada. La voz provisional puede ser Edge TTS; la definitiva se genera por capítulos con confirmación.
-- **Música:** tres estados (misterio, humano, resolución). Sin melodía heroica ni épica de stock. La música baja en las frases que deben entenderse.
-- **Ambiente:** el lugar tiene un sonido propio. Agua, piedra, papel, metro, viento, mercado. Se construye o se licencia; no se copia.
-- **Mezcla:** −16 LUFS integrados, −1,5 dBTP; música 6–10 dB bajo la voz; efectos −18 a −24 dB.
+La voz **no se susurra**. Alberto Rodríguez habla normal, al frente y con claridad. El ASMR viene de los efectos: foley de contacto, texturas cercanas, paneo binaural y un campo estéreo que se disfruta con audífonos. La biblia completa está en [`SONIDO.md`](SONIDO.md).
+
+- **Intro obligatoria:** 2,5–3 segundos de «USA AUDÍFONOS» con foley binaural (madera izquierda/derecha, papel, gota, campana). Sin voz. Es el primer sonido del episodio y del preview.
+- **Voz:** una sola, normal, seca, al centro. Nunca se procesa como susurro ni se le añade aire artificial. −16 LUFS integrados, −1,5 dBTP.
+- **Efectos:** close-mic, con cuerpo y posición. Cada efecto tiene una causa visible y un lugar en el encuadre. Son los que producen el ASMR.
+- **Estéreo:** paneo binaural con diferencia de tiempo e intensidad; sala decorrelacionada; ensanchado mid/side. La voz queda al centro; los efectos rodean. Compatible con mono.
+- **Música:** mínima o inexistente. Si se usa, −28 a −32 dB y sin melodía que compita. El foley manda.
+- **Mezcla:** la cama baja 6–10 dB cuando habla el narrador; en pausas, los efectos se acercan. Los contactos no se tapan entre sí.
 - **Silencio:** se usa para mirar una consecuencia, no para rellenar.
+- **Revisión:** con audífonos (obligatorio) y en altavoz de teléfono (mono). Si la voz suena susurrada, si todo suena al centro o si en mono desaparece algo, se corrige antes de entregar.
 
 ## 10. Publicación
 

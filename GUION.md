@@ -142,7 +142,10 @@ Pregunta central:
 Tesis:
 Promesa del título:
 
-## Prólogo (0:00–1:30)
+## Intro de audífonos (0:00–0:03)
+Sin voz. Rótulo «USA AUDÍFONOS». Foleys binaurales: madera a la izquierda, madera a la derecha, papel, gota, campana. Es la primera escena y se conserva en el máster.
+
+## Prólogo (0:03–1:30)
 Narración:
 Imágenes:
 Pregunta que abre:

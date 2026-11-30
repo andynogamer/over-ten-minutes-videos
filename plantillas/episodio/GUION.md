@@ -18,7 +18,8 @@
 
 | Tramo | Tiempo | Pregunta | Descubrimiento |
 |---|---|---|---|
-| Prólogo | 0:00–1:30 | | |
+| Intro de audífonos | 0:00–0:03 | Aviso de estéreo | «USA AUDÍFONOS», foley binaural |
+| Prólogo | 0:03–1:30 | | |
 | I. | 1:30–4:00 | | |
 | II. | 4:00–6:45 | | |
 | III. | 6:45–9:45 | | |
@@ -29,6 +30,10 @@
 ## Guion de voz
 
 > Lectura continua. Las acotaciones entre corchetes son imagen, no voz.
+
+### Intro de audífonos
+
+[Escena `auriculares`. Sin voz. Rótulo «USA AUDÍFONOS». Madera izquierda/derecha, papel, gota, campana.]
 
 ### Prólogo
 

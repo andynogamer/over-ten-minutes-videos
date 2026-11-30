@@ -8,9 +8,9 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 |---|---|---|---|---|
 | **G0 · Tema** | Dossier histórico y científico, tesis, público | Cerrada | 2026-11-29 | Aprobado el enfoque para el piloto |
 | **G1 · Guion** | Guion completo de 15:30 y fuentes | **Abierta** | 2026-11-29 | Pendiente de lectura |
-| **G2 · Formato** | Prueba visual de 22 s (sin voz) | **Abierta** | 2026-11-29 | Pendiente de ver |
-| **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G1/G2 | — | — |
-| **G4 · Voz** | Plan de caracteres, muestra, capítulos | Bloqueada | — | — |
+| **G2 · Formato** | Prueba visual de 25 s con intro de audífonos | **Aprobada** | 2026-11-29 | «La estética 16:9 funciona»; ASMR en efectos |
+| **G3 · Capítulo** | Preview de cada capítulo | Bloqueada por G1 | — | — |
+| **G4 · Voz** | Plan de caracteres, muestra, capítulos | Muestra generada | 2026-11-29 | 281 caracteres; pendiente de escucha |
 | **G5 · Máster** | MP4, mezcla, SRT, miniaturas | Bloqueada | — | — |
 
 ## G1 · Preguntas para el guion
@@ -23,8 +23,8 @@ Cada puerta se cierra con una respuesta explícita de la persona. Una puerta abi
 
 ## G2 · Preguntas para la prueba visual
 
-**Archivo:** `out/prueba-formato.mp4` · 22 s · 1920 × 1080 · sin voz.  
-**Composición de Remotion:** `LaCiudadQueSeHunde` · 660 cuadros.  
+**Archivo:** `out/prueba-formato.mp4` · 25 s · 1920 × 1080 · sin voz.  
+**Composición de Remotion:** `LaCiudadQueSeHunde` · 750 cuadros.  
 **Timeline versionado:** `src/episodios/la-ciudad-que-se-hunde/tiempos.json` (prueba; se reemplaza al generar la narración completa).
 
 1. ¿La estética de papel funciona en 16:9?
@@ -50,8 +50,12 @@ python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde
 | Créditos estimados | ~12.132 (1 carácter = 1 crédito) |
 | Muestra propuesta | Escena `frio-01` (prólogo, 281 caracteres) |
 | Coste de la muestra | ~281 créditos |
+| Muestra generada | 2026-11-29 · 18,25 s · 53 palabras |
+| Estado | Pendiente de escucha y aprobación |
 
-**Regla:** no se genera la muestra hasta que la persona apruebe el guion y el plan. No se genera un capítulo hasta que apruebe la muestra. No se genera el episodio completo de una vez.
+**Nota de la clave:** la clave actual permite Text to Speech (la muestra se generó), pero no `user_read`; por eso `--cuenta` devuelve 401. Para consultar créditos disponibles hay que añadir el permiso **User Read** en ElevenLabs. No es necesario para generar voz.
+
+**Regla:** no se genera la muestra hasta que la persona lo autorice. No se genera un capítulo hasta que apruebe la muestra. No se genera el episodio completo de una vez.
 
 ## Bitácora
 
@@ -60,9 +64,11 @@ python herramientas/voz_eleven.py --episodio la-ciudad-que-se-hunde
 - Se cerró G0 con dos dossiers: histórico y científico.
 - Se escribió el guion completo y el desglose de 34 escenas.
 - Se construyó el motor 16:9 y seis escenas de la apertura.
-- Se renderizó una prueba visual de 22 s sin voz.
-- La clave de ElevenLabs del repositorio anterior devolvió **401**: está vencida. Hay que crear una nueva y guardarla en `elevenlabs.local.ini` o `.env`.
-- Se detuvo la generación de audio hasta recibir confirmación (G4).
+- Se renderizó una prueba visual de 25 s con intro de audífonos.
+- La clave de ElevenLabs del repositorio anterior devolvió **401**: estaba vencida. Se añadió una nueva; la muestra del prólogo se generó (281 caracteres, 18,25 s).
+- Se implementó el diseño ASMR: intro binaural de audífonos, foley por escena, sala decorrelacionada, ensanchado mid/side y mezcla estéreo.
+- Se generó `out/muestra-asmr.mp4` con la voz de Alberto y el diseño ASMR, pendiente de escucha.
+- La clave nueva no tiene permiso `user_read`: `--cuenta` falla, pero la síntesis funciona.
 
 ## Cómo se registra una respuesta
 

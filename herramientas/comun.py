@@ -53,6 +53,21 @@ def escribir_wav(ruta: Path, datos, hz: int) -> None:
         w.writeframes((pcm * 32767).astype("<i2").tobytes())
 
 
+def escribir_wav_estereo(ruta: Path, datos, hz: int) -> None:
+    import numpy as np
+
+    ruta = Path(ruta)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    pcm = np.clip(datos, -1.0, 1.0)
+    if pcm.ndim != 2 or pcm.shape[1] != 2:
+        raise ValueError("Se esperaba un arreglo estéreo (n, 2).")
+    with wave.open(str(ruta), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(hz)
+        w.writeframes((pcm * 32767).astype("<i2").tobytes())
+
+
 def silencio(segundos: float, hz: int):
     import numpy as np
 
